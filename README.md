@@ -5,6 +5,7 @@
 ![Marketplace](https://img.shields.io/badge/marketplace-JetBrains-6B57FF)
 ![Odoo Apps Store](https://img.shields.io/badge/marketplace-Odoo%20Apps%20Store-714B67)
 ![Framer Marketplace](https://img.shields.io/badge/marketplace-Framer-0055FF)
+![Freshworks Marketplace](https://img.shields.io/badge/marketplace-Freshworks-25C16F)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -61,6 +62,20 @@ All Framer Marketplace plugins execute **100% locally inside your browser** with
 | **CMS Snapshot Backup & Rollback Vault** | `cms-backup-vault` | Free / $29 one-time or $9/mo | Tamper-evident `.framer-vault.json` snapshots with SHA-256 verification, schema drift warnings, diff preview & 1-click selective rollback | [Guide](./docs/framer/cms-backup-vault/README.md) | [Changelog](./docs/framer/cms-backup-vault/CHANGELOG.md) |
 | **Pre-Publish Agency QA Gate** | `agency-qa-gate` | Free / $29 one-time | Deterministic pre-publish audits across 8 rule families (`SEO-001`–`PERF-001`), WCAG 2.1 contrast math, 1-click Jump to Node & XSS-safe HTML/CSV QA Certificates | [Guide](./docs/framer/agency-qa-gate/README.md) | [Changelog](./docs/framer/agency-qa-gate/CHANGELOG.md) |
 | **Lossless Bulk CMS CSV / JSON Diff & Sync** | `cms-bulk-sync` | Free / $19 one-time or $9/mo | Lossless RFC 4180 CSV & UTF-8 JSON export, strict type validation, conflict modes, partial-column update safety, saved presets & slug auto-sanitization | [Guide](./docs/framer/cms-bulk-sync/README.md) | [Changelog](./docs/framer/cms-bulk-sync/CHANGELOG.md) |
+
+---
+
+## Freshworks Marketplace
+
+Freshworks Platform v3.0 Guide: [docs/freshworks/README.md](./docs/freshworks/README.md)
+
+All Freshworks Marketplace apps are **100% native Platform v3.0 apps** executing exclusively inside your own **Freshdesk / Freshservice** instance (serverless runtime + Crayons UI v4) with **zero external developer backend servers, zero telemetry, and zero outbound calls outside your configured Freshworks domain**. Billing is handled natively by Freshworks Marketplace.
+
+| App | Products | Pricing | Summary | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- |
+| **PII & Secret Shield** | Freshdesk + Freshservice | $2/agent/mo (14d trial) or $29/account | Automated `AUTO_REDACT` / `ALERT_ONLY` scanning for API keys, credentials, cards (Luhn), SSN, PAN, Aadhaar (Verhoeff), emails, phones & custom regex with Zero-Leak audit ledger and formula-safe CSV export | [Guide](./docs/freshworks/pii-secret-shield/README.md) | [Changelog](./docs/freshworks/pii-secret-shield/CHANGELOG.md) |
+| **Parent-Child Ticket Dependency Guard** | Freshservice | $2/agent/mo (14d trial) or $29/account | Real-time closure blocking on parents with open children, exempt ticket types, admin role override, Crayons progress widget, 1-click open-child nudge, paginated fetching (>30) & optional auto-advance | [Guide](./docs/freshworks/parent-child-guard/README.md) | [Changelog](./docs/freshworks/parent-child-guard/CHANGELOG.md) |
+| **Multi-Agent SLA Handover & Breach Attribution** | Freshdesk + Freshservice | $3/agent/mo (14d trial) or $39/account | Business-hours & holiday-aware holding time per group/agent, paused status clock suspension, ping-pong bounce detection, primary breach contributor attribution & formula-safe CSV analytics | [Guide](./docs/freshworks/sla-handover-tracker/README.md) | [Changelog](./docs/freshworks/sla-handover-tracker/CHANGELOG.md) |
 
 ---
 

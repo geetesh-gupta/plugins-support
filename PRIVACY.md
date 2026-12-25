@@ -6,7 +6,7 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, and the **Framer Marketplace**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, and the **Freshworks Marketplace**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -25,6 +25,11 @@ Framer Marketplace:
 - **CMS Snapshot Backup & Rollback Vault** (`cms-backup-vault`)
 - **Pre-Publish Agency QA Gate** (`agency-qa-gate`)
 - **Lossless Bulk CMS CSV / JSON Diff & Sync** (`cms-bulk-sync`)
+
+Freshworks Marketplace:
+- **PII & Secret Shield** (`fw-pii-secret-shield`)
+- **Parent-Child Ticket Dependency Guard** (`fw-parent-child-guard`)
+- **Multi-Agent SLA Handover & Breach Attribution** (`fw-sla-handover-tracker`)
 
 ---
 
@@ -47,6 +52,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **JetBrains Marketplace** | Local user workstation (inside JetBrains IDE) | Local filesystem & JetBrains `PasswordSafe` | **None** | None |
 | **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
 | **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
+| **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
 
 ---
 
@@ -82,6 +88,15 @@ Applies to **CMS Snapshot Backup & Rollback Vault** (`cms-backup-vault`), **Pre-
 - **Minimal License Key Validation (Polar.sh):** Free-tier features make zero outbound network requests. Only when a user explicitly enters a Pro license key does the plugin send an allowlisted JSON payload directly from the browser to Polar.sh (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) containing **ONLY** `{ key, organization_id }` (plus optional `benefit_id` / `activation_id` when configured). No site, project, or CMS data is ever transmitted.
 - **Local License Status Cache (7-Day Offline Grace):** Browser `localStorage` stores only non-sensitive license metadata (product ID, validation state, timestamp, and optional expiry / masked display key — never site data) to support a **7-day offline grace period**. Clearing the license or browser storage immediately removes this cache.
 
+### 3.4 Freshworks Marketplace (100% Native Zero-Server Apps)
+
+Applies to **PII & Secret Shield** (`fw-pii-secret-shield`), **Parent-Child Ticket Dependency Guard** (`fw-parent-child-guard`), and **Multi-Agent SLA Handover & Breach Attribution** (`fw-sla-handover-tracker`).
+
+- **100% Native Platform v3.0 Execution:** All three apps run exclusively inside your own **Freshdesk** (`support_ticket`) and/or **Freshservice** (`service_ticket`) instance using Freshworks' native Platform v3.0 serverless runtime and Crayons UI v4 frontend components.
+- **Zero External Developer Backend Servers & Least-Privilege Templates:** Geetesh Gupta operates **no external servers, proxies, or hosted databases** for these apps. Outbound requests are restricted strictly to your own configured Freshdesk/Freshservice domain via least-privilege `config/requests.json` templates, with zero calls to publisher infrastructure or third-party analytics/telemetry services.
+- **Zero-Leak Secret & PII Redaction Hygiene:** **PII & Secret Shield** stores only anonymized ledger counters (`date`, `ticketId`, `ruleCategory`, `count`) in Freshworks `$db` — raw secrets, API keys, payment cards, SSNs, PANs, Aadhaar numbers, emails, and phone numbers are **never** written to audit notes, `$db`, CSV exports, or diagnostic logs.
+- **Built-In `$db` Residency & Native Billing:** Operational app state (such as anonymized compliance counters and SLA holding segments) resides strictly inside Freshworks' built-in `$db` scoped to your instance and is deleted automatically upon app uninstall. Subscription and trial billing is handled natively through Freshworks Marketplace — Geetesh Gupta operates no external billing processor for Freshworks apps.
+
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -99,7 +114,7 @@ Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plu
 
 Data processed by a plugin or module touches only:
 
-1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), or **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), governed by your environment controls;
+1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), or **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), governed by your environment controls;
 2. **Polar.sh** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, or CMS content (static plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
 3. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
@@ -107,7 +122,7 @@ Data processed by a plugin or module touches only:
 
 ## 6. Data Retention & Deletion
 
-- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time).
+- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, or your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data).
 - **Support Emails:** Retained only as long as reasonably necessary to resolve the inquiry and maintain support continuity, and **deleted upon request within 30 calendar days** when requested via [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com).
 - **Public GitHub Issues:** May be edited or deleted directly by the author via GitHub, or redacted upon request if sensitive information is accidentally posted.
 

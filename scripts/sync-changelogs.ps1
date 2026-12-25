@@ -4,8 +4,9 @@ param(
     [string]$IdeaProjectsRoot = 'C:\Users\GG\IdeaProjects',
     [string]$OdooProjectsRoot = 'C:\Users\GG\PersonalProjects\Odoo',
     [string]$FramerProjectsRoot = 'C:\Users\GG\PersonalProjects\Framer',
+    [string]$FreshworksProjectsRoot = 'C:\Users\GG\PersonalProjects\Freshworks',
     [string]$RepoRoot = '',
-    [ValidateSet('all', 'jetbrains', 'odoo', 'framer')]
+    [ValidateSet('all', 'jetbrains', 'odoo', 'framer', 'freshworks')]
     [string]$Store = 'all',
     [switch]$DryRun
 )
@@ -48,6 +49,11 @@ $Mappings = @(
     @{ Store = 'framer'; Product = 'cms-backup-vault'; Source = (Join-Path $FramerProjectsRoot 'framer-cms-backup-vault-private\CHANGELOG.md') }
     @{ Store = 'framer'; Product = 'agency-qa-gate';   Source = (Join-Path $FramerProjectsRoot 'framer-agency-qa-gate-private\CHANGELOG.md') }
     @{ Store = 'framer'; Product = 'cms-bulk-sync';    Source = (Join-Path $FramerProjectsRoot 'framer-cms-bulk-sync-private\CHANGELOG.md') }
+
+    # Freshworks Marketplace
+    @{ Store = 'freshworks'; Product = 'pii-secret-shield';    Source = (Join-Path $FreshworksProjectsRoot 'fw-pii-secret-shield-private\CHANGELOG.md') }
+    @{ Store = 'freshworks'; Product = 'parent-child-guard';   Source = (Join-Path $FreshworksProjectsRoot 'fw-parent-child-guard-private\CHANGELOG.md') }
+    @{ Store = 'freshworks'; Product = 'sla-handover-tracker'; Source = (Join-Path $FreshworksProjectsRoot 'fw-sla-handover-tracker-private\CHANGELOG.md') }
 )
 
 function Normalize-Lf {
