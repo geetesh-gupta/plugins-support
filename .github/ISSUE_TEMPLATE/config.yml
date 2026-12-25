@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Private Security, Privacy, or Billing Support"
+    url: "mailto:geeteshgupta98@gmail.com"
+    about: "Use email instead of public issues for security vulnerabilities, real API keys/secrets, customer PII, or billing questions."
+  - name: "Documentation & Privacy Policy"
+    url: "https://github.com/geetesh-gupta/plugins-support"
+    about: "Browse setup guides, changelogs, and the Zero-Telemetry & Local-First Privacy Policy for published plugins."

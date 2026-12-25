@@ -1,0 +1,46 @@
+# Geetesh Gupta — Plugins Support Hub
+
+![Zero Telemetry](https://img.shields.io/badge/telemetry-zero-0E8A16)
+![Source Code](https://img.shields.io/badge/repo-docs%20%26%20support%20only-1F6FEB)
+![Marketplace](https://img.shields.io/badge/marketplace-JetBrains-6B57FF)
+![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
+
+Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
+
+> **Repository Scope:** This repository contains documentation, privacy policy, changelogs, and issue tracking only — **zero plugin source code.**
+
+## Quick Navigation
+
+- **Privacy Policy:** [PRIVACY.md](./PRIVACY.md) — official Zero-Telemetry & Local-First Data Residency policy
+- **Bug Reports & Feature Requests:** [Open an Issue](https://github.com/geetesh-gupta/plugins-support/issues/new/choose)
+- **Private Security, Privacy & Billing Support:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)
+
+---
+
+## JetBrains Marketplace
+
+Vendor Profile: [plugins.jetbrains.com/vendor/geetesh-gupta-org](https://plugins.jetbrains.com/vendor/geetesh-gupta-org) · Marketplace Guide: [docs/jetbrains/README.md](./docs/jetbrains/README.md)
+
+All published JetBrains plugins contain **zero telemetry and zero analytics** and make **zero calls to publisher servers**. Five plugins run 100% offline/air-gapped; **MongoDB Browser** connects exclusively to MongoDB endpoints configured by the user.
+
+| Product | Status | Pricing | Summary | Store | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- | --- |
+| **ConfigShift Pro** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Freemium | Lossless `.properties` / `.yaml` / `.toml` / `.env` converter preserving comments & key order | [Listing](https://plugins.jetbrains.com/plugin/37746-configshift-pro) | [Guide](./docs/jetbrains/configshift-pro/README.md) | [Changelog](./docs/jetbrains/configshift-pro/CHANGELOG.md) |
+| **Commit Guardrails** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Freemium | Offline pre-commit `NOCOMMIT`/`TEMP` alerts, secret/PII leak blocking & on-save placeholders | [Listing](https://plugins.jetbrains.com/plugin/37747-commit-guardrails) | [Guide](./docs/jetbrains/commit-guardrails/README.md) | [Changelog](./docs/jetbrains/commit-guardrails/CHANGELOG.md) |
+| **Direnv Vault Pro** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Paid (14d trial) | Zero-leak `.envrc` loader with SHA-256 trust ledger, redacted logs & Visual Env Diff Inspector | [Listing](https://plugins.jetbrains.com/plugin/37748-direnv-vault-pro) | [Guide](./docs/jetbrains/direnv-vault-pro/README.md) | [Changelog](./docs/jetbrains/direnv-vault-pro/CHANGELOG.md) |
+| **SQLFluff Studio Pro** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Freemium | Zero-`.tmp` in-memory stdin SQLFluff linter & auto-fixer with auto venv/dbt discovery | [Listing](https://plugins.jetbrains.com/plugin/37749-sqlfluff-studio-pro) | [Guide](./docs/jetbrains/sqlfluff-studio-pro/README.md) | [Changelog](./docs/jetbrains/sqlfluff-studio-pro/CHANGELOG.md) |
+| **JSON Browser** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Paid / Pro Workbench | 100% air-gapped Excel-grade JSON Workbench (Table View 3.0, PII redactor, Semantic Diff, JSONPath/JMESPath, converters, JWT, codegen, schema & profiler) | [Listing](https://plugins.jetbrains.com/plugin/20013-json-browser) | [Guide](./docs/jetbrains/json-browser/README.md) | [Changelog](./docs/jetbrains/json-browser/CHANGELOG.md) |
+| **MongoDB Browser** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Free | Browse & edit MongoDB collections with console runner, pagination, SQL queries & import/export (listed as `Mongo DB Browser`) | [Listing](https://plugins.jetbrains.com/plugin/20002-mongo-db-browser) | [Guide](./docs/jetbrains/mongodb-browser/README.md) | [Changelog](./docs/jetbrains/mongodb-browser/CHANGELOG.md) |
+
+---
+
+## Support & Security Contact
+
+- **Public Bug Reports & Feature Requests:** Use the structured templates at [github.com/geetesh-gupta/plugins-support/issues/new/choose](https://github.com/geetesh-gupta/plugins-support/issues/new/choose).
+- **Private Security, Privacy, or Billing Inquiries:** Email **[geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)** (48-hour initial acknowledgement target for security reports).
+
+> **Security Warning:** **NEVER paste real API keys, customer PII, passwords, or billing details in public GitHub issues** — email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for private support.
+
+## Publisher
+
+Published independently by **Geetesh Gupta** ([github.com/geetesh-gupta](https://github.com/geetesh-gupta)). All plugins adhere to the zero-telemetry, local-first privacy guarantees documented in [PRIVACY.md](./PRIVACY.md).

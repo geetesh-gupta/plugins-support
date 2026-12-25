@@ -1,0 +1,77 @@
+name: "Feature Request"
+description: "Suggest an enhancement or new workflow for a published plugin by Geetesh Gupta."
+title: "[Feature]: "
+labels:
+  - "type:feature"
+  - "status:triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security & Privacy Reminder**
+        > **NEVER paste real API keys, customer PII, passwords, or billing details in public GitHub issues - email geeteshgupta98@gmail.com for private support.**
+
+  - type: dropdown
+    id: marketplace
+    attributes:
+      label: "Marketplace"
+      description: "Select the target marketplace for this feature request."
+      options:
+        - "JetBrains"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: "Product"
+      description: "Select the plugin this request applies to."
+      options:
+        - "[JetBrains] ConfigShift Pro"
+        - "[JetBrains] Commit Guardrails"
+        - "[JetBrains] Direnv Vault Pro"
+        - "[JetBrains] SQLFluff Studio Pro"
+        - "[JetBrains] JSON Browser"
+        - "[JetBrains] MongoDB Browser"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem Statement"
+      description: "What problem or workflow friction are you trying to solve?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed Solution"
+      description: "Describe the behavior, UI action, or configuration you would like to see."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered (Optional)"
+      description: "Any workarounds or alternative approaches you have tried."
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Additional Context (Optional)"
+      description: "Synthetic examples, links to public specs, or IDE workflow notes (no sensitive data)."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: safety_confirm
+    attributes:
+      label: "Pre-Submission Safety Check"
+      options:
+        - label: "I confirm this request contains NO real API keys, tokens, passwords, customer PII, or billing details."
+          required: true

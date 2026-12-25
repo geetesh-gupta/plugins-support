@@ -1,0 +1,102 @@
+name: "Bug Report"
+description: "Report a bug or unexpected behavior in a published plugin by Geetesh Gupta."
+title: "[Bug]: "
+labels:
+  - "type:bug"
+  - "status:triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security & Privacy Reminder**
+        > **NEVER paste real API keys, customer PII, passwords, or billing details in public GitHub issues - email geeteshgupta98@gmail.com for private support.**
+        >
+        > For unpatched security vulnerabilities, please email `geeteshgupta98@gmail.com` directly instead of opening a public issue.
+
+  - type: dropdown
+    id: marketplace
+    attributes:
+      label: "Marketplace"
+      description: "Select the marketplace where you installed this plugin."
+      options:
+        - "JetBrains"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: "Product"
+      description: "Select the affected plugin."
+      options:
+        - "[JetBrains] ConfigShift Pro"
+        - "[JetBrains] Commit Guardrails"
+        - "[JetBrains] Direnv Vault Pro"
+        - "[JetBrains] SQLFluff Studio Pro"
+        - "[JetBrains] JSON Browser"
+        - "[JetBrains] MongoDB Browser"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Plugin Version"
+      description: "Installed plugin version."
+      placeholder: "e.g., 2026.1.1"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "JetBrains IDE name/version and operating system."
+      placeholder: "e.g., IntelliJ IDEA 2026.1 on Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Bug Description"
+      description: "A concise description of what went wrong."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce"
+      description: "Minimal steps to reproduce the issue (use synthetic/redacted inputs only)."
+      placeholder: |
+        1. Open '...'
+        2. Configure '...'
+        3. Observe error '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: "Expected vs Actual Behavior"
+      description: "Describe what you expected to happen and what actually happened."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Redacted Logs / Error Output (Optional)"
+      description: "Remove any secrets, tokens, URLs with credentials, hostnames, or customer PII before pasting."
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: safety_confirm
+    attributes:
+      label: "Pre-Submission Safety Check"
+      options:
+        - label: "I confirm this report contains NO real API keys, tokens, passwords, customer PII, or billing details."
+          required: true

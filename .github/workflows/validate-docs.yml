@@ -1,0 +1,231 @@
+name: "Validate Docs"
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: "Validate YAML, links, policy & secrets"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "Install PyYAML"
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: "Run repository validation checks"
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          import pathlib
+          import urllib.parse
+          import yaml
+
+          root = pathlib.Path(".").resolve()
+          errors = []
+
+          EXPECTED_MARKETPLACES = ["JetBrains"]
+          EXPECTED_PRODUCTS = [
+              "[JetBrains] ConfigShift Pro",
+              "[JetBrains] Commit Guardrails",
+              "[JetBrains] Direnv Vault Pro",
+              "[JetBrains] SQLFluff Studio Pro",
+              "[JetBrains] JSON Browser",
+              "[JetBrains] MongoDB Browser",
+          ]
+          SECRET_WARNING = "**NEVER paste real API keys, customer PII, passwords, or billing details in public GitHub issues - email geeteshgupta98@gmail.com for private support.**"
+
+          # 1. Strict YAML parsing + semantic checks
+          yml_files = sorted(
+              list((root / ".github" / "ISSUE_TEMPLATE").glob("*.yml"))
+              + list((root / ".github" / "workflows").glob("*.yml"))
+              + list((root / ".github" / "ISSUE_TEMPLATE").glob("*.yaml"))
+              + list((root / ".github" / "workflows").glob("*.yaml"))
+          )
+          if not yml_files:
+              errors.append("No YAML files found under .github/")
+
+          for yf in yml_files:
+              rel = yf.relative_to(root).as_posix()
+              try:
+                  data = yaml.safe_load(yf.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"YAML parse error in {rel}: {exc}")
+                  continue
+
+              if rel == ".github/ISSUE_TEMPLATE/config.yml":
+                  if data.get("blank_issues_enabled") is not False:
+                      errors.append("config.yml must set blank_issues_enabled: false")
+                  links = data.get("contact_links", [])
+                  if not any("mailto:geeteshgupta98@gmail.com" in str(item.get("url", "")) for item in links):
+                      errors.append("config.yml must include contact link to mailto:geeteshgupta98@gmail.com")
+
+              elif rel in (".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/feature_request.yml"):
+                  body = data.get("body", [])
+                  by_id = {item.get("id"): item for item in body if isinstance(item, dict) and item.get("id")}
+                  for field_id, expected_opts in (("marketplace", EXPECTED_MARKETPLACES), ("product", EXPECTED_PRODUCTS)):
+                      item = by_id.get(field_id)
+                      if not item:
+                          errors.append(f"{rel}: missing '{field_id}' dropdown")
+                          continue
+                      if not item.get("validations", {}).get("required", False):
+                          errors.append(f"{rel}: '{field_id}' dropdown must be required")
+                      actual_opts = item.get("attributes", {}).get("options", [])
+                      if actual_opts != expected_opts:
+                          errors.append(f"{rel}: '{field_id}' options mismatch.\n  expected={expected_opts}\n  actual={actual_opts}")
+                  if rel.endswith("bug_report.yml"):
+                      md_values = [
+                          str(item.get("attributes", {}).get("value", ""))
+                          for item in body
+                          if isinstance(item, dict) and item.get("type") == "markdown"
+                      ]
+                      if not any(SECRET_WARNING in val for val in md_values):
+                          errors.append(f"{rel}: missing required bold secret/PII warning banner")
+
+          # 2. Internal Markdown links + heading anchor verification (matches GitHub slugging)
+          def gh_slug(heading_text: str) -> str:
+              text = heading_text.strip()
+              text = re.sub(r"`([^`]*)`", r"\1", text)
+              text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+              text = text.lower()
+              out = [ch for ch in text if ch.isalnum() or ch in (" ", "-", "_")]
+              return "".join(out).strip().replace(" ", "-")
+
+          def strip_code(md_text: str) -> str:
+              lines = []
+              in_fence = False
+              fence_marker = None
+              for line in md_text.splitlines():
+                  m = re.match(r"^\s*(`{3,}|~{3,})", line)
+                  if m:
+                      marker = m.group(1)
+                      if not in_fence:
+                          in_fence = True
+                          fence_marker = marker[0]
+                      elif marker[0] == fence_marker:
+                          in_fence = False
+                          fence_marker = None
+                      lines.append("")
+                      continue
+                  lines.append("" if in_fence else line)
+              return "\n".join(lines)
+
+          def collect_anchors(md_path: pathlib.Path) -> set:
+              anchors = set()
+              counts = {}
+              cleaned = strip_code(md_path.read_text(encoding="utf-8"))
+              for line in cleaned.splitlines():
+                  m = re.match(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$", line)
+                  if not m:
+                      continue
+                  base = gh_slug(m.group(1))
+                  if not base:
+                      continue
+                  idx = counts.get(base, 0)
+                  counts[base] = idx + 1
+                  anchors.add(base if idx == 0 else f"{base}-{idx}")
+              return anchors
+
+          md_files = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts)
+          anchor_cache = {p.resolve(): collect_anchors(p) for p in md_files}
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
+          for mf in md_files:
+              rel = mf.relative_to(root).as_posix()
+              cleaned = strip_code(mf.read_text(encoding="utf-8"))
+              cleaned = re.sub(r"`[^`\n]+`", "", cleaned)
+              for m in link_re.finditer(cleaned):
+                  raw_target = m.group(1).strip()
+                  if raw_target.startswith(("http://", "https://", "mailto:", "tel:")):
+                      continue
+                  if raw_target.lower().startswith("file:///") or re.match(r"^[A-Za-z]:[\\/]", raw_target):
+                      errors.append(f"{rel}: forbidden local absolute link '{raw_target}'")
+                      continue
+                  parsed = urllib.parse.urlsplit(raw_target)
+                  path_part = urllib.parse.unquote(parsed.path)
+                  fragment = urllib.parse.unquote(parsed.fragment)
+                  target_file = mf.resolve() if not path_part else (mf.parent / path_part).resolve()
+                  if not target_file.exists():
+                      errors.append(f"{rel}: broken relative link '{raw_target}' -> '{target_file}'")
+                      continue
+                  if fragment and target_file.is_file() and target_file.suffix.lower() == ".md":
+                      anchors = anchor_cache.get(target_file)
+                      if anchors is None:
+                          anchors = collect_anchors(target_file)
+                          anchor_cache[target_file] = anchors
+                      if fragment not in anchors:
+                          errors.append(f"{rel}: broken heading anchor '{raw_target}' in '{target_file.relative_to(root).as_posix()}'")
+
+          # 3. Zero accidental source code / binary / archive guard
+          ALLOWED_EXTS = {".md", ".yml", ".yaml", ".gitignore", ".gitattributes"}
+          FORBIDDEN_EXTS = {
+              ".java", ".kt", ".kts", ".groovy", ".gradle", ".ts", ".tsx", ".js", ".jsx",
+              ".mjs", ".cjs", ".py", ".go", ".rs", ".rb", ".php", ".cs", ".cpp", ".c",
+              ".h", ".jar", ".war", ".zip", ".tgz", ".tar", ".gz", ".whl", ".xml", ".sql",
+              ".env", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
+          }
+          all_files = sorted(
+              p for p in root.rglob("*")
+              if p.is_file() and ".git" not in p.parts
+          )
+          for f in all_files:
+              rel = f.relative_to(root).as_posix()
+              name_lower = f.name.lower()
+              ext = f.suffix.lower()
+              if name_lower in (".gitignore", ".gitattributes"):
+                  continue
+              if ext == ".ps1":
+                  if not rel.startswith("scripts/"):
+                      errors.append(f"Disallowed .ps1 outside scripts/: {rel}")
+                  continue
+              if ext in FORBIDDEN_EXTS or ext not in ALLOWED_EXTS:
+                  errors.append(f"Disallowed file extension ({ext or '<none>'}): {rel}")
+
+          # 4. Secret pattern scan (patterns constructed without literal token prefixes triggering self-scan)
+          secret_patterns = [
+              ("GitHub classic token", "gh" + "p_[A-Za-z0-9]{20,}"),
+              ("GitHub fine-grained token", "github" + "_pat_[A-Za-z0-9_]{20,}"),
+              ("AWS access key", "AK" + "IA[0-9A-Z]{16}"),
+              ("AWS STS key", "AS" + "IA[0-9A-Z]{16}"),
+              ("OpenAI/Stripe-like secret key", "s" + "k-[A-Za-z0-9]{20,}"),
+              ("Slack token", "xo" + "x[baprs]-[A-Za-z0-9-]{10,}"),
+              ("Private key header", "-----BEGIN " + "[A-Z ]*PRIVATE KEY-----"),
+              ("Cloud API token", "ATA" + "TT3x[A-Za-z0-9_=-]{10,}"),
+          ]
+          compiled_secrets = [(label, re.compile(pat)) for label, pat in secret_patterns]
+
+          for f in all_files:
+              rel = f.relative_to(root).as_posix()
+              try:
+                  content = f.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  errors.append(f"Non-UTF-8 file detected: {rel}")
+                  continue
+              for label, regex in compiled_secrets:
+                  if regex.search(content):
+                      errors.append(f"Secret pattern detected ({label}) in {rel}")
+
+          if errors:
+              print("VALIDATION FAILED:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print(f"VALIDATION PASSED: {len(yml_files)} YAML, {len(md_files)} Markdown, {len(all_files)} total files checked.")
+          PY
