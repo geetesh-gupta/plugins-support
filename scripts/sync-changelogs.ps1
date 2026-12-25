@@ -3,8 +3,9 @@
 param(
     [string]$IdeaProjectsRoot = 'C:\Users\GG\IdeaProjects',
     [string]$OdooProjectsRoot = 'C:\Users\GG\PersonalProjects\Odoo',
+    [string]$FramerProjectsRoot = 'C:\Users\GG\PersonalProjects\Framer',
     [string]$RepoRoot = '',
-    [ValidateSet('all', 'jetbrains', 'odoo')]
+    [ValidateSet('all', 'jetbrains', 'odoo', 'framer')]
     [string]$Store = 'all',
     [switch]$DryRun
 )
@@ -42,6 +43,11 @@ $Mappings = @(
     @{ Store = 'odoo'; Product = 'rbac-mcp-server';        Source = (Join-Path $OdooProjectsRoot 'odoo-rbac-mcp-server-private\CHANGELOG.md') }
     @{ Store = 'odoo'; Product = 'field-security-audit';   Source = (Join-Path $OdooProjectsRoot 'odoo-field-security-audit-private\CHANGELOG.md') }
     @{ Store = 'odoo'; Product = 'session-security-guard'; Source = (Join-Path $OdooProjectsRoot 'odoo-session-security-guard-private\CHANGELOG.md') }
+
+    # Framer Marketplace
+    @{ Store = 'framer'; Product = 'cms-backup-vault'; Source = (Join-Path $FramerProjectsRoot 'framer-cms-backup-vault-private\CHANGELOG.md') }
+    @{ Store = 'framer'; Product = 'agency-qa-gate';   Source = (Join-Path $FramerProjectsRoot 'framer-agency-qa-gate-private\CHANGELOG.md') }
+    @{ Store = 'framer'; Product = 'cms-bulk-sync';    Source = (Join-Path $FramerProjectsRoot 'framer-cms-bulk-sync-private\CHANGELOG.md') }
 )
 
 function Normalize-Lf {

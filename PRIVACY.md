@@ -6,7 +6,7 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace** and the **Odoo Apps Store**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, and the **Framer Marketplace**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -20,6 +20,11 @@ Odoo Apps Store (Odoo 18.0 & 19.0):
 - **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`)
 - **Field-Level Security & Audit Trail Guard** (`gg_field_security_audit`)
 - **Active Session & Idle Timeout Security Monitor** (`gg_session_security_guard`)
+
+Framer Marketplace:
+- **CMS Snapshot Backup & Rollback Vault** (`cms-backup-vault`)
+- **Pre-Publish Agency QA Gate** (`agency-qa-gate`)
+- **Lossless Bulk CMS CSV / JSON Diff & Sync** (`cms-bulk-sync`)
 
 ---
 
@@ -41,6 +46,7 @@ Every published plugin covered by this policy is architected around strict minim
 | --- | --- | --- | :---: | :---: |
 | **JetBrains Marketplace** | Local user workstation (inside JetBrains IDE) | Local filesystem & JetBrains `PasswordSafe` | **None** | None |
 | **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
+| **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
 
 ---
 
@@ -66,6 +72,16 @@ Applies to **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`), **Field-Level S
 - **Zero External PyPI Dependencies:** All three modules use only Python standard library code and Odoo core frameworks.
 - **Privacy-Safe Storage & Logging:** Bearer tokens and session identifiers are stored strictly as SHA-256 hashes (raw secrets/cookies are never persisted); IP addresses are masked (IPv4 `/24`, IPv6 `/48`); User-Agent strings are truncated/summarized; and audit logs mask sensitive values before hashing.
 
+### 3.3 Framer Marketplace (Browser-Local Framer Plugins)
+
+Applies to **CMS Snapshot Backup & Rollback Vault** (`cms-backup-vault`), **Pre-Publish Agency QA Gate** (`agency-qa-gate`), and **Lossless Bulk CMS CSV / JSON Diff & Sync** (`cms-bulk-sync`).
+
+- **100% Browser-Local Execution:** All CMS snapshotting, SHA-256 checksumming, diffing, rollback planning, canvas QA rule evaluation, WCAG 2.1 contrast math, CSV/JSON parsing, validation, slug sanitization, and HTML/CSV/JSON exports execute **100% locally inside your browser** within the Framer Editor plugin iframe.
+- **Zero Site or CMS Content Upload:** Zero Framer project content, CMS items, schemas, layer names, copy, images, or exported reports are ever uploaded to Geetesh Gupta or any third-party analytics/telemetry server. Backup snapshots and reports are saved directly to your local disk.
+- **Zero Publisher Backend Servers:** Plugin static bundles are served purely via static asset hosting (**Cloudflare Pages / GitHub Pages**) with zero publisher-operated backend APIs or databases.
+- **Minimal License Key Validation (Polar.sh):** Free-tier features make zero outbound network requests. Only when a user explicitly enters a Pro license key does the plugin send an allowlisted JSON payload directly from the browser to Polar.sh (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) containing **ONLY** `{ key, organization_id }` (plus optional `benefit_id` / `activation_id` when configured). No site, project, or CMS data is ever transmitted.
+- **Local License Status Cache (7-Day Offline Grace):** Browser `localStorage` stores only non-sensitive license metadata (product ID, validation state, timestamp, and optional expiry / masked display key — never site data) to support a **7-day offline grace period**. Clearing the license or browser storage immediately removes this cache.
+
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -83,8 +99,9 @@ Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plu
 
 Data processed by a plugin or module touches only:
 
-1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins) or **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), governed by your environment controls; and
-2. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
+1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), or **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), governed by your environment controls;
+2. **Polar.sh** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, or CMS content (static plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
+3. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
 ---
 

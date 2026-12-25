@@ -4,6 +4,7 @@
 ![Source Code](https://img.shields.io/badge/repo-docs%20%26%20support%20only-1F6FEB)
 ![Marketplace](https://img.shields.io/badge/marketplace-JetBrains-6B57FF)
 ![Odoo Apps Store](https://img.shields.io/badge/marketplace-Odoo%20Apps%20Store-714B67)
+![Framer Marketplace](https://img.shields.io/badge/marketplace-Framer-0055FF)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -46,6 +47,20 @@ All Odoo modules are licensed under `OPL-1`, have **zero external PyPI dependenc
 | **RBAC Read-Only MCP Server** | Odoo 18.0 / 19.0 | $79 USD | `OPL-1` | Strictly read-only JSON-RPC 2.0 MCP endpoint (`POST /gg_mcp/v1`) with Bearer token hashing, rate limiting, field allowlists, PII masking & append-only audit logs | [Guide](./docs/odoo/rbac-mcp-server/README.md) | [Changelog](./docs/odoo/rbac-mcp-server/CHANGELOG.md) |
 | **Field-Level Security & Audit Trail Guard** | Odoo 18.0 / 19.0 | $59 USD | `OPL-1` | Group-based `HIDDEN` / `READONLY` / `MASKED` / `FULL` field policies, view patching, RPC write guards, hash-chained audit diffs & formula-safe CSV export | [Guide](./docs/odoo/field-security-audit/README.md) | [Changelog](./docs/odoo/field-security-audit/CHANGELOG.md) |
 | **Active Session & Idle Timeout Security Monitor** | Odoo 18.0 / 19.0 | $49 USD | `OPL-1` | Per-group idle/absolute session timeouts, concurrent session caps, privacy-safe hashed session registry, masked IPs & 1-click Force Logout | [Guide](./docs/odoo/session-security-guard/README.md) | [Changelog](./docs/odoo/session-security-guard/CHANGELOG.md) |
+
+---
+
+## Framer Marketplace
+
+Framer Plugins Guide: [docs/framer/README.md](./docs/framer/README.md)
+
+All Framer Marketplace plugins execute **100% locally inside your browser** within the Framer Editor plugin iframe with **zero telemetry, zero analytics, and zero site/CMS content uploads**. Optional Pro license validation goes directly to Polar.sh (sending only your license key and organization ID with a 7-day offline grace cache in browser `localStorage`).
+
+| Plugin | Plugin ID | Pricing | Summary | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- |
+| **CMS Snapshot Backup & Rollback Vault** | `cms-backup-vault` | Free / $29 one-time or $9/mo | Tamper-evident `.framer-vault.json` snapshots with SHA-256 verification, schema drift warnings, diff preview & 1-click selective rollback | [Guide](./docs/framer/cms-backup-vault/README.md) | [Changelog](./docs/framer/cms-backup-vault/CHANGELOG.md) |
+| **Pre-Publish Agency QA Gate** | `agency-qa-gate` | Free / $29 one-time | Deterministic pre-publish audits across 8 rule families (`SEO-001`–`PERF-001`), WCAG 2.1 contrast math, 1-click Jump to Node & XSS-safe HTML/CSV QA Certificates | [Guide](./docs/framer/agency-qa-gate/README.md) | [Changelog](./docs/framer/agency-qa-gate/CHANGELOG.md) |
+| **Lossless Bulk CMS CSV / JSON Diff & Sync** | `cms-bulk-sync` | Free / $19 one-time or $9/mo | Lossless RFC 4180 CSV & UTF-8 JSON export, strict type validation, conflict modes, partial-column update safety, saved presets & slug auto-sanitization | [Guide](./docs/framer/cms-bulk-sync/README.md) | [Changelog](./docs/framer/cms-bulk-sync/CHANGELOG.md) |
 
 ---
 
