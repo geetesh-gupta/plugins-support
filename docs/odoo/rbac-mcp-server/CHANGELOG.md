@@ -14,3 +14,5 @@ All notable changes to **RBAC-Scoped Read-Only MCP Server (`gg_rbac_mcp_server`)
 - Odoo 18.0/19.0 `<list>` and `<form>` views restricted to `base.group_system`.
 - Full TDD unit test suite `OMCP-001` through `OMCP-014`.
 - Standalone stdlib validator/packager (`scripts/validate_and_package.py`) and GitHub Actions CI workflow.
+- Live Odoo 18.0 & 19.0 Docker verification workflow (`live-odoo-verify.yml`) with Playwright UI screenshot capture.
+- SEO-optimized Odoo Apps Store listing metadata, real Odoo 18.0 UI screenshots (`screen_01_tokens.png`, `screen_02_policies.png`, `screen_03_audit_log.png`), quickstart guide, and FAQ in `static/description/index.html`.

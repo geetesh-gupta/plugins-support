@@ -13,3 +13,5 @@ All notable changes to **Active Session & Idle Timeout Security Monitor** (`gg_s
 - 1-click **Force Logout** on session rows and **Revoke All Sessions** smart button on `res.users`.
 - Strict `base.group_system` access control (`security/ir.model.access.csv`).
 - Standalone validator/packager (`scripts/validate_and_package.py`), CI workflow, Pillow-generated store assets, and TDD test suite (`SSG-001`..`SSG-013`).
+- Real Odoo 18.0 Web Client screenshots (`screen_01_active_sessions.png`, `screen_02_policies.png`, `screen_03_user_revoke_button.png`), SEO-optimized Odoo Apps Store manifest metadata, and upgraded `static/description/index.html` listing.
+- Replaced deprecated `check_access_rights("write")` with `check_access("write")` on `res.users.action_gg_revoke_all_sessions` for clean Odoo 18.0+ logs.
