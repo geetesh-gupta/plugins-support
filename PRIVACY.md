@@ -6,14 +6,20 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all currently published plugins released independently by **Geetesh Gupta** on the **JetBrains Marketplace**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace** and the **Odoo Apps Store**:
 
+JetBrains Marketplace:
 - **ConfigShift Pro**
 - **Commit Guardrails**
 - **Direnv Vault Pro**
 - **SQLFluff Studio Pro**
 - **JSON Browser**
 - **MongoDB Browser** (listed as `Mongo DB Browser`)
+
+Odoo Apps Store (Odoo 18.0 & 19.0):
+- **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`)
+- **Field-Level Security & Audit Trail Guard** (`gg_field_security_audit`)
+- **Active Session & Idle Timeout Security Monitor** (`gg_session_security_guard`)
 
 ---
 
@@ -34,6 +40,7 @@ Every published plugin covered by this policy is architected around strict minim
 | Marketplace | Execution Environment | Data Storage Location | External Egress to Publisher | Publisher Sub-Processors |
 | --- | --- | --- | :---: | :---: |
 | **JetBrains Marketplace** | Local user workstation (inside JetBrains IDE) | Local filesystem & JetBrains `PasswordSafe` | **None** | None |
+| **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
 
 ---
 
@@ -50,6 +57,15 @@ Applies to **ConfigShift Pro**, **Commit Guardrails**, **Direnv Vault Pro**, **S
 - **Credentials:** If a plugin supports optional user-configured endpoints, credentials are stored solely in the IDE's native encrypted **JetBrains `PasswordSafe`** and never exported to plaintext files or publisher infrastructure.
 - **Local Logs:** Any diagnostic messages written to `idea.log` avoid printing raw secret values.
 
+### 3.2 Odoo Apps Store (Self-Hosted Odoo Modules)
+
+Applies to **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`), **Field-Level Security & Audit Trail Guard** (`gg_field_security_audit`), and **Active Session & Idle Timeout Security Monitor** (`gg_session_security_guard`) for Odoo `18.0` and `19.0`.
+
+- **Self-Hosted Customer-Instance Execution:** All three modules execute **exclusively inside your own Odoo 18/19 instance and PostgreSQL database** (including Odoo.sh or self-hosted deployments managed by you).
+- **Zero Egress to Publisher:** None of the modules make outbound network calls to Geetesh Gupta, any hosted backend, or any third-party analytics/telemetry endpoint.
+- **Zero External PyPI Dependencies:** All three modules use only Python standard library code and Odoo core frameworks.
+- **Privacy-Safe Storage & Logging:** Bearer tokens and session identifiers are stored strictly as SHA-256 hashes (raw secrets/cookies are never persisted); IP addresses are masked (IPv4 `/24`, IPv6 `/48`); User-Agent strings are truncated/summarized; and audit logs mask sensitive values before hashing.
+
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -65,9 +81,9 @@ The only personal data Geetesh Gupta ever directly receives is information you *
 
 Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plugin data.
 
-Data processed by a plugin touches only:
+Data processed by a plugin or module touches only:
 
-1. **Your local workstation and JetBrains IDE**, governed by your local environment controls and JetBrains agreement; and
+1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins) or **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), governed by your environment controls; and
 2. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
 ---

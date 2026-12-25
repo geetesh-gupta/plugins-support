@@ -3,6 +3,7 @@
 ![Zero Telemetry](https://img.shields.io/badge/telemetry-zero-0E8A16)
 ![Source Code](https://img.shields.io/badge/repo-docs%20%26%20support%20only-1F6FEB)
 ![Marketplace](https://img.shields.io/badge/marketplace-JetBrains-6B57FF)
+![Odoo Apps Store](https://img.shields.io/badge/marketplace-Odoo%20Apps%20Store-714B67)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -31,6 +32,20 @@ All published JetBrains plugins contain **zero telemetry and zero analytics** an
 | **SQLFluff Studio Pro** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Freemium | Zero-`.tmp` in-memory stdin SQLFluff linter & auto-fixer with auto venv/dbt discovery | [Listing](https://plugins.jetbrains.com/plugin/37749-sqlfluff-studio-pro) | [Guide](./docs/jetbrains/sqlfluff-studio-pro/README.md) | [Changelog](./docs/jetbrains/sqlfluff-studio-pro/CHANGELOG.md) |
 | **JSON Browser** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Paid / Pro Workbench | 100% air-gapped Excel-grade JSON Workbench (Table View 3.0, PII redactor, Semantic Diff, JSONPath/JMESPath, converters, JWT, codegen, schema & profiler) | [Listing](https://plugins.jetbrains.com/plugin/20013-json-browser) | [Guide](./docs/jetbrains/json-browser/README.md) | [Changelog](./docs/jetbrains/json-browser/CHANGELOG.md) |
 | **MongoDB Browser** | ![Live](https://img.shields.io/badge/status-live-0E8A16) | Free | Browse & edit MongoDB collections with console runner, pagination, SQL queries & import/export (listed as `Mongo DB Browser`) | [Listing](https://plugins.jetbrains.com/plugin/20002-mongo-db-browser) | [Guide](./docs/jetbrains/mongodb-browser/README.md) | [Changelog](./docs/jetbrains/mongodb-browser/CHANGELOG.md) |
+
+---
+
+## Odoo Apps Store
+
+Odoo 18.0 & 19.0 Guide: [docs/odoo/README.md](./docs/odoo/README.md)
+
+All Odoo modules are licensed under `OPL-1`, have **zero external PyPI dependencies**, contain **zero telemetry and zero analytics**, and run exclusively inside your own Odoo 18/19 instance and PostgreSQL database with **zero calls to publisher servers**.
+
+| Module | Compatibility | Pricing | License | Summary | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- | --- |
+| **RBAC Read-Only MCP Server** | Odoo 18.0 / 19.0 | $79 USD | `OPL-1` | Strictly read-only JSON-RPC 2.0 MCP endpoint (`POST /gg_mcp/v1`) with Bearer token hashing, rate limiting, field allowlists, PII masking & append-only audit logs | [Guide](./docs/odoo/rbac-mcp-server/README.md) | [Changelog](./docs/odoo/rbac-mcp-server/CHANGELOG.md) |
+| **Field-Level Security & Audit Trail Guard** | Odoo 18.0 / 19.0 | $59 USD | `OPL-1` | Group-based `HIDDEN` / `READONLY` / `MASKED` / `FULL` field policies, view patching, RPC write guards, hash-chained audit diffs & formula-safe CSV export | [Guide](./docs/odoo/field-security-audit/README.md) | [Changelog](./docs/odoo/field-security-audit/CHANGELOG.md) |
+| **Active Session & Idle Timeout Security Monitor** | Odoo 18.0 / 19.0 | $49 USD | `OPL-1` | Per-group idle/absolute session timeouts, concurrent session caps, privacy-safe hashed session registry, masked IPs & 1-click Force Logout | [Guide](./docs/odoo/session-security-guard/README.md) | [Changelog](./docs/odoo/session-security-guard/CHANGELOG.md) |
 
 ---
 

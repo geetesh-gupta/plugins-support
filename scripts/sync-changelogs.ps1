@@ -2,8 +2,9 @@
 [CmdletBinding()]
 param(
     [string]$IdeaProjectsRoot = 'C:\Users\GG\IdeaProjects',
+    [string]$OdooProjectsRoot = 'C:\Users\GG\PersonalProjects\Odoo',
     [string]$RepoRoot = '',
-    [ValidateSet('all', 'jetbrains')]
+    [ValidateSet('all', 'jetbrains', 'odoo')]
     [string]$Store = 'all',
     [switch]$DryRun
 )
@@ -36,6 +37,11 @@ $Mappings = @(
     @{ Store = 'jetbrains'; Product = 'sqlfluff-studio-pro'; Source = (Join-Path $IdeaProjectsRoot 'SQLFluff-Studio-Pro-Private\CHANGELOG.md') }
     @{ Store = 'jetbrains'; Product = 'json-browser';        Source = (Join-Path $IdeaProjectsRoot 'JSON-Browser-Private\CHANGELOG.md') }
     @{ Store = 'jetbrains'; Product = 'mongodb-browser';     Source = (Join-Path $IdeaProjectsRoot 'Mongo-DB-Browser-Private\CHANGELOG.md') }
+
+    # Odoo Apps Store (Odoo 18.0 & 19.0)
+    @{ Store = 'odoo'; Product = 'rbac-mcp-server';        Source = (Join-Path $OdooProjectsRoot 'odoo-rbac-mcp-server-private\CHANGELOG.md') }
+    @{ Store = 'odoo'; Product = 'field-security-audit';   Source = (Join-Path $OdooProjectsRoot 'odoo-field-security-audit-private\CHANGELOG.md') }
+    @{ Store = 'odoo'; Product = 'session-security-guard'; Source = (Join-Path $OdooProjectsRoot 'odoo-session-security-guard-private\CHANGELOG.md') }
 )
 
 function Normalize-Lf {
