@@ -35,6 +35,16 @@ Apify Store (Standby MCP Actors):
 - **Domain Security & Stack Posture MCP** (`domain-posture-mcp`)
 - **SaaS Pricing & Changelog Diff Radar MCP** (`saas-change-radar-mcp`)
 - **Marketplace & App Store Intel MCP** (`marketplace-intel-mcp`)
+- **SaaS Trust Center & Subprocessor TPRM Watcher MCP** (`tprm-trust-watcher-mcp`)
+- **OSS Supply-Chain & CVE Risk Auditor MCP** (`supply-chain-risk-mcp`)
+- **SEC EDGAR Filings & Insider Trades MCP** (`sec-edgar-intel-mcp`)
+- **AI Search, `llms.txt` & Technical SEO Auditor MCP** (`ai-search-seo-auditor-mcp`)
+- **SaaS Status Page & Outage Intelligence MCP** (`saas-status-radar-mcp`)
+- **OpenAPI & API Contract Drift Auditor MCP** (`openapi-drift-auditor-mcp`)
+- **Domain RDAP, Registrar & Cert-Transparency Recon MCP** (`rdap-ct-recon-mcp`)
+- **Sitemap, Redirect Chain & Broken-Link Auditor MCP** (`sitemap-link-auditor-mcp`)
+- **FDA Recalls, Approvals & ClinicalTrials Intel MCP** (`fda-trials-intel-mcp`)
+- **Wayback Machine Historical Snapshot & Diff MCP** (`web-archive-diff-mcp`)
 
 ---
 
@@ -58,7 +68,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
 | **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
 | **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
-| **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
+| **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` and `tprm-trust-watcher-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
 
 ---
 
@@ -105,15 +115,14 @@ Applies to **PII & Secret Shield** (`fw-pii-secret-shield`), **Parent-Child Tick
 
 ### 3.5 Apify Store (Standby MCP Actors)
 
-Applies to **Domain Security & Stack Posture MCP** (`domain-posture-mcp`), **SaaS Pricing & Changelog Diff Radar MCP** (`saas-change-radar-mcp`), and **Marketplace & App Store Intel MCP** (`marketplace-intel-mcp`).
+Applies to all 13 published Standby MCP Actors: **Domain Security & Stack Posture MCP** (`domain-posture-mcp`), **SaaS Pricing & Changelog Diff Radar MCP** (`saas-change-radar-mcp`), **Marketplace & App Store Intel MCP** (`marketplace-intel-mcp`), **SaaS Trust Center & Subprocessor TPRM Watcher MCP** (`tprm-trust-watcher-mcp`), **OSS Supply-Chain & CVE Risk Auditor MCP** (`supply-chain-risk-mcp`), **SEC EDGAR Filings & Insider Trades MCP** (`sec-edgar-intel-mcp`), **AI Search, `llms.txt` & Technical SEO Auditor MCP** (`ai-search-seo-auditor-mcp`), **SaaS Status Page & Outage Intelligence MCP** (`saas-status-radar-mcp`), **OpenAPI & API Contract Drift Auditor MCP** (`openapi-drift-auditor-mcp`), **Domain RDAP, Registrar & Cert-Transparency Recon MCP** (`rdap-ct-recon-mcp`), **Sitemap, Redirect Chain & Broken-Link Auditor MCP** (`sitemap-link-auditor-mcp`), **FDA Recalls, Approvals & ClinicalTrials Intel MCP** (`fda-trials-intel-mcp`), and **Wayback Machine Historical Snapshot & Diff MCP** (`web-archive-diff-mcp`).
 
-- **Ephemeral Apify Cloud Execution:** All three Actors execute inside ephemeral **Apify Cloud Standby containers** (`/mcp`) and batch runs governed exclusively by the caller's Apify account.
+- **Ephemeral Apify Cloud Execution:** All 13 Actors execute inside ephemeral **Apify Cloud Standby containers** (`/mcp`) and batch runs governed exclusively by the caller's Apify account.
 - **Zero Publisher Backend Servers or Telemetry:** Geetesh Gupta operates **no external backend servers, no hosted databases, no proxy services, and no third-party analytics/telemetry** for these Actors.
-- **Strict SSRF Guard:** Every outbound HTTP(S), DNS, and TLS request validates initial URLs and redirects before opening a network connection — blocking private/reserved IPv4 and IPv6 ranges (RFC 1918, loopback, link-local, metadata endpoints), `localhost` and internal hostnames, and non-HTTP(S) schemes with structured `SSRF_BLOCKED` errors.
-- **Public-Data-Only Fetching & Transparent User-Agent:** Actors fetch publicly accessible web pages, DNS/TLS metadata, and software marketplace listings only, identifying transparently as `GGToolsBot/1.0 (+https://github.com/geetesh-gupta/plugins-support)`.
-- **Caller-Owned Optional Snapshots:** `domain-posture-mcp` and `marketplace-intel-mcp` persist no cross-run state. `saas-change-radar-mcp` stores optional normalized page snapshots **solely inside the caller's own Apify Key-Value Store** (keyed by SHA-256 hash), or runs 100% statelessly when callers pass `previousSnapshotJson`.
-- **Fair Native Pay-Per-Event Billing:** Billing is handled natively by Apify Store Pay-Per-Event (`$0` actor start, Store tier discounts enabled). Validation failures, SSRF rejections, `404`/`429` responses, and upstream `4xx`/`5xx` errors incur **zero** PPE charges.
-
+- **Strict SSRF Guard:** Every outbound HTTP(S), DNS, and TLS request validates initial URLs, child sitemaps, and redirect hops before opening a network connection — blocking private/reserved IPv4 and IPv6 ranges (RFC 1918, loopback, link-local, metadata endpoints), `localhost` and internal hostnames, and non-HTTP(S) schemes with structured `SSRF_BLOCKED` errors.
+- **Public-Data-Only Fetching & Transparent User-Agents:** Actors fetch publicly accessible web pages, DNS/TLS/RDAP/Certificate Transparency records, open-source package registries and OSV advisories, public regulatory APIs (openFDA, ClinicalTrials.gov v2), Wayback Machine archives, and software marketplace listings only. Standard Actors identify transparently as `GGToolsBot/1.0 (+https://github.com/geetesh-gupta/plugins-support)`. **`sec-edgar-intel-mcp`** complies with SEC EDGAR public API fair-access rules by sending `User-Agent: GeeteshGupta ResearchBot (geeteshgupta98@gmail.com)` and enforcing `<= 8` requests/second via an internal token-bucket rate limiter.
+- **Caller-Owned Optional Snapshots:** Eleven of the thirteen Actors persist no cross-run state (inline inputs such as OpenAPI specs or dependency manifests are processed strictly in memory). **`saas-change-radar-mcp`** and **`tprm-trust-watcher-mcp`** store optional normalized baselines **solely inside the caller's own Apify Key-Value Store**, or run 100% statelessly when callers pass `previousSnapshotJson` / `previousReportJson`.
+- **Fair Native Pay-Per-Event Billing:** Billing is handled natively by Apify Store Pay-Per-Event (`$0` actor start, Store tier discounts enabled). Validation failures, SSRF rejections, `404`/`429` responses, malformed sitemaps/specs, and upstream `4xx`/`5xx` errors incur **zero** PPE charges.
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -139,7 +148,7 @@ Data processed by a plugin or module touches only:
 
 ## 6. Data Retention & Deletion
 
-- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data), or your Apify account (delete ephemeral run datasets or Key-Value Store baseline records for `saas-change-radar-mcp` directly in the Apify Console at any time; or run `saas-change-radar-mcp` statelessly via `previousSnapshotJson`).
+- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data), or your Apify account (delete ephemeral run datasets or Key-Value Store baseline records for `saas-change-radar-mcp` and `tprm-trust-watcher-mcp` directly in the Apify Console at any time; or run them statelessly via `previousSnapshotJson` / `previousReportJson`).
 - **Support Emails:** Retained only as long as reasonably necessary to resolve the inquiry and maintain support continuity, and **deleted upon request within 30 calendar days** when requested via [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com).
 - **Public GitHub Issues:** May be edited or deleted directly by the author via GitHub, or redacted upon request if sensitive information is accidentally posted.
 
