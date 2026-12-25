@@ -6,6 +6,7 @@
 ![Odoo Apps Store](https://img.shields.io/badge/marketplace-Odoo%20Apps%20Store-714B67)
 ![Framer Marketplace](https://img.shields.io/badge/marketplace-Framer-0055FF)
 ![Freshworks Marketplace](https://img.shields.io/badge/marketplace-Freshworks-25C16F)
+![Apify Store](https://img.shields.io/badge/marketplace-Apify%20Store-FF9013)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -76,6 +77,20 @@ All Freshworks Marketplace apps are **100% native Platform v3.0 apps** executing
 | **PII & Secret Shield** | Freshdesk + Freshservice | $2/agent/mo (14d trial) or $29/account | Automated `AUTO_REDACT` / `ALERT_ONLY` scanning for API keys, credentials, cards (Luhn), SSN, PAN, Aadhaar (Verhoeff), emails, phones & custom regex with Zero-Leak audit ledger and formula-safe CSV export | [Guide](./docs/freshworks/pii-secret-shield/README.md) | [Changelog](./docs/freshworks/pii-secret-shield/CHANGELOG.md) |
 | **Parent-Child Ticket Dependency Guard** | Freshservice | $2/agent/mo (14d trial) or $29/account | Real-time closure blocking on parents with open children, exempt ticket types, admin role override, Crayons progress widget, 1-click open-child nudge, paginated fetching (>30) & optional auto-advance | [Guide](./docs/freshworks/parent-child-guard/README.md) | [Changelog](./docs/freshworks/parent-child-guard/CHANGELOG.md) |
 | **Multi-Agent SLA Handover & Breach Attribution** | Freshdesk + Freshservice | $3/agent/mo (14d trial) or $39/account | Business-hours & holiday-aware holding time per group/agent, paused status clock suspension, ping-pong bounce detection, primary breach contributor attribution & formula-safe CSV analytics | [Guide](./docs/freshworks/sla-handover-tracker/README.md) | [Changelog](./docs/freshworks/sla-handover-tracker/CHANGELOG.md) |
+
+---
+
+## Apify Store
+
+Creator Profile: [apify.com/geetesh-gupta](https://apify.com/geetesh-gupta) · Apify Guide: [docs/apify/README.md](./docs/apify/README.md)
+
+All Apify Store Actors are dual-mode **Standby MCP Servers (`/mcp`) and Batch Actors** running on **Pay-Per-Event (PPE)** billing (`$0` actor start, Store tier discounts enabled, zero charges on validation/SSRF/upstream errors). Every outbound fetch enforces strict **SSRF protection**, identifies transparently as `GGToolsBot/1.0 (+https://github.com/geetesh-gupta/plugins-support)`, and operates with **zero publisher servers and zero third-party telemetry**.
+
+| Actor | Pricing (PPE) | MCP Tools | Summary | Store | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Domain Security & Stack Posture MCP** | `$0.005` / `domain-audit` (`$5.00 / 1,000`) | `audit_domain` | DNS/email posture (SPF, DMARC, CAA, MX), TLS expiry, 0–100 security header grade (`A+`–`F`), `robots.txt`/`llms.txt` AI crawl signals & tech stack fingerprint | [Listing](https://apify.com/geetesh-gupta/domain-posture-mcp) | [Guide](./docs/apify/domain-posture-mcp/README.md) | [Changelog](./docs/apify/domain-posture-mcp/CHANGELOG.md) |
+| **SaaS Pricing & Changelog Diff Radar MCP** | `$0.010` / `page-diff` (`$10.00 / 1,000`) | `snapshot_page`, `diff_page` | Deterministic HTML normalization, multi-currency price extraction, heading-aligned semantic diffing & stateful Apify KV or stateless `previousSnapshotJson` baselines | [Listing](https://apify.com/geetesh-gupta/saas-change-radar-mcp) | [Guide](./docs/apify/saas-change-radar-mcp/README.md) | [Changelog](./docs/apify/saas-change-radar-mcp/CHANGELOG.md) |
+| **Marketplace & App Store Intel MCP** | `$0.015` / `app-report` (`$15.00 / 1,000`) | `search_marketplace_apps`, `get_app_intel`, `find_weak_incumbents` | Normalized competitive intelligence across JetBrains, Atlassian (Forge vs Connect), Chrome Web Store & Shopify App Store with staleness & `weaknessScore` (0–100) | [Listing](https://apify.com/geetesh-gupta/marketplace-intel-mcp) | [Guide](./docs/apify/marketplace-intel-mcp/README.md) | [Changelog](./docs/apify/marketplace-intel-mcp/CHANGELOG.md) |
 
 ---
 

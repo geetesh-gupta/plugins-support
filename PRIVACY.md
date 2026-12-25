@@ -6,7 +6,7 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, and the **Freshworks Marketplace**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, and the **Apify Store**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -31,6 +31,11 @@ Freshworks Marketplace:
 - **Parent-Child Ticket Dependency Guard** (`fw-parent-child-guard`)
 - **Multi-Agent SLA Handover & Breach Attribution** (`fw-sla-handover-tracker`)
 
+Apify Store (Standby MCP Actors):
+- **Domain Security & Stack Posture MCP** (`domain-posture-mcp`)
+- **SaaS Pricing & Changelog Diff Radar MCP** (`saas-change-radar-mcp`)
+- **Marketplace & App Store Intel MCP** (`marketplace-intel-mcp`)
+
 ---
 
 ## 1. Core Privacy Guarantees
@@ -53,6 +58,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
 | **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
 | **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
+| **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
 
 ---
 
@@ -97,6 +103,17 @@ Applies to **PII & Secret Shield** (`fw-pii-secret-shield`), **Parent-Child Tick
 - **Zero-Leak Secret & PII Redaction Hygiene:** **PII & Secret Shield** stores only anonymized ledger counters (`date`, `ticketId`, `ruleCategory`, `count`) in Freshworks `$db` — raw secrets, API keys, payment cards, SSNs, PANs, Aadhaar numbers, emails, and phone numbers are **never** written to audit notes, `$db`, CSV exports, or diagnostic logs.
 - **Built-In `$db` Residency & Native Billing:** Operational app state (such as anonymized compliance counters and SLA holding segments) resides strictly inside Freshworks' built-in `$db` scoped to your instance and is deleted automatically upon app uninstall. Subscription and trial billing is handled natively through Freshworks Marketplace — Geetesh Gupta operates no external billing processor for Freshworks apps.
 
+### 3.5 Apify Store (Standby MCP Actors)
+
+Applies to **Domain Security & Stack Posture MCP** (`domain-posture-mcp`), **SaaS Pricing & Changelog Diff Radar MCP** (`saas-change-radar-mcp`), and **Marketplace & App Store Intel MCP** (`marketplace-intel-mcp`).
+
+- **Ephemeral Apify Cloud Execution:** All three Actors execute inside ephemeral **Apify Cloud Standby containers** (`/mcp`) and batch runs governed exclusively by the caller's Apify account.
+- **Zero Publisher Backend Servers or Telemetry:** Geetesh Gupta operates **no external backend servers, no hosted databases, no proxy services, and no third-party analytics/telemetry** for these Actors.
+- **Strict SSRF Guard:** Every outbound HTTP(S), DNS, and TLS request validates initial URLs and redirects before opening a network connection — blocking private/reserved IPv4 and IPv6 ranges (RFC 1918, loopback, link-local, metadata endpoints), `localhost` and internal hostnames, and non-HTTP(S) schemes with structured `SSRF_BLOCKED` errors.
+- **Public-Data-Only Fetching & Transparent User-Agent:** Actors fetch publicly accessible web pages, DNS/TLS metadata, and software marketplace listings only, identifying transparently as `GGToolsBot/1.0 (+https://github.com/geetesh-gupta/plugins-support)`.
+- **Caller-Owned Optional Snapshots:** `domain-posture-mcp` and `marketplace-intel-mcp` persist no cross-run state. `saas-change-radar-mcp` stores optional normalized page snapshots **solely inside the caller's own Apify Key-Value Store** (keyed by SHA-256 hash), or runs 100% statelessly when callers pass `previousSnapshotJson`.
+- **Fair Native Pay-Per-Event Billing:** Billing is handled natively by Apify Store Pay-Per-Event (`$0` actor start, Store tier discounts enabled). Validation failures, SSRF rejections, `404`/`429` responses, and upstream `4xx`/`5xx` errors incur **zero** PPE charges.
+
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -114,7 +131,7 @@ Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plu
 
 Data processed by a plugin or module touches only:
 
-1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), or **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), governed by your environment controls;
+1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), or **ephemeral Apify Cloud containers, run datasets, and optional caller-owned Apify Key-Value Store** (for Apify Store Actors), governed by your environment controls;
 2. **Polar.sh** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, or CMS content (static plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
 3. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
@@ -122,7 +139,7 @@ Data processed by a plugin or module touches only:
 
 ## 6. Data Retention & Deletion
 
-- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, or your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data).
+- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data), or your Apify account (delete ephemeral run datasets or Key-Value Store baseline records for `saas-change-radar-mcp` directly in the Apify Console at any time; or run `saas-change-radar-mcp` statelessly via `previousSnapshotJson`).
 - **Support Emails:** Retained only as long as reasonably necessary to resolve the inquiry and maintain support continuity, and **deleted upon request within 30 calendar days** when requested via [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com).
 - **Public GitHub Issues:** May be edited or deleted directly by the author via GitHub, or redacted upon request if sensitive information is accidentally posted.
 
