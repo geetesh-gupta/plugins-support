@@ -58,6 +58,13 @@ Chrome Web Store & Microsoft Edge Add-ons (100% Local-First MV3 Extensions — Z
 - **Offline API, JSON & HAR Diff DevTools** (`offline-api-json-diff-devtools`)
 - **Multi-Tenant Session & Cookie Switcher** (`multi-tenant-session-switcher`)
 
+Canva Apps Marketplace (100% Client-Side Local Apps — Zero Developer Servers, Zero Telemetry):
+- **Carousel Architect** (`AAHOGOmqhWY`)
+- **Bulk QR & Catalog** (`AAHOGK79gVY`)
+- **Print DPI & Bleed** (`AAHOGDa6whs`)
+- **Brand WCAG Audit** (`AAHOGEDsWdY`)
+- **Vector SVG FX Lab** (`AAHOGJ870Y0`)
+
 ---
 
 ## 1. Core Privacy Guarantees
