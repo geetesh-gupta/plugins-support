@@ -107,13 +107,15 @@ All 13 Apify Store Actors are dual-mode **Standby MCP Servers (`/mcp`) and Batch
 
 ## Atlassian Marketplace (Pure Forge Cloud Apps)
 
+Atlassian Forge Guide: [docs/atlassian/README.md](./docs/atlassian/README.md)
+
 All three Atlassian Cloud apps are **100% Pure Atlassian Forge (`Runs on Atlassian`)** running on `nodejs22.x` with UI Kit 2 (`render: native`), **zero `permissions.external` egress**, zero publisher backend servers, zero telemetry, and native Paid via Atlassian billing (free for up to 10 users, 30-day free trial, annual = 10× monthly).
 
-| App | Products | Pricing (11–100 users) | Scopes Posture | Summary |
-| --- | --- | --- | --- | --- |
-| **Inline Comments Hub for Confluence** | Confluence Cloud | Free ≤10 users · **$1.00/user/mo** (annual $10/user/yr; volume discount >100) | Strictly read-only (`asUser()`) | Space & Global hubs to search, filter, age-sort, jump directly to, and export unresolved inline comments (`CONFCLOUD-36602`) with 5m cache & formula-safe CSV |
-| **AI-Safe Secret & PII Guard for Jira & Confluence** | Jira Cloud + Confluence Cloud | Free ≤10 users · **$1.50/user/mo** (annual $15/user/yr; security/compliance) | Strictly read-only | Real-time Rovo-Ready AI-Hygiene Score (0–100, A–F) detecting AWS/GitHub/Stripe/Slack tokens, JWTs, PEM keys, DB URIs, cards (Luhn), SSN, PAN & IBAN with redaction-first storage |
-| **Page Expiry & Compliance Recertification Lite** | Confluence Cloud | Free ≤10 users · **$1.25/user/mo** (annual $12.50/user/yr; volume discount >100) | Read + reminder comment | ISO 27001 / SOC 2 review cycles (30/90/180/365d), 1-click recertification log (cap 50), 7-day anti-spam daily sweep & formula-safe CSV exports |
+| App | Products | Pricing (11–100 users) | Scopes Posture | Summary | Docs | Changelog |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Inline Comments Hub for Confluence** | Confluence Cloud | Free ≤10 users · **$1.00/user/mo** (annual $10/user/yr; volume discount >100) | Strictly read-only (`asUser()`) | Space & Global hubs to search, filter, age-sort, jump directly to, and export unresolved inline comments (`CONFCLOUD-36602`) with 5m cache & formula-safe CSV | [Guide](./docs/atlassian/inline-comments-hub/README.md) | [Changelog](./docs/atlassian/inline-comments-hub/CHANGELOG.md) |
+| **AI-Safe Secret & PII Guard for Jira & Confluence** | Jira Cloud + Confluence Cloud | Free ≤10 users · **$1.50/user/mo** (annual $15/user/yr; security/compliance) | Strictly read-only | Real-time Rovo-Ready AI-Hygiene Score (0–100, A–F) detecting AWS/GitHub/Stripe/Slack tokens, JWTs, PEM keys, DB URIs, cards (Luhn), SSN, PAN & IBAN with redaction-first storage | [Guide](./docs/atlassian/ai-safe-secret-guard/README.md) | [Changelog](./docs/atlassian/ai-safe-secret-guard/CHANGELOG.md) |
+| **Page Expiry & Compliance Recertification Lite** | Confluence Cloud | Free ≤10 users · **$1.25/user/mo** (annual $12.50/user/yr; volume discount >100) | Read + reminder comment | ISO 27001 / SOC 2 review cycles (30/90/180/365d), 1-click recertification log (cap 50), 7-day anti-spam daily sweep & formula-safe CSV exports | [Guide](./docs/atlassian/page-expiry-lite/README.md) | [Changelog](./docs/atlassian/page-expiry-lite/CHANGELOG.md) |
 
 ---
 
