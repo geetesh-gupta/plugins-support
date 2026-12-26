@@ -142,7 +142,7 @@ All three cTrader Automate utilities are **100% offline, zero-telemetry determin
 | --- | --- | :---: | --- |
 | **Prop-Firm Daily Drawdown & Max-Loss Auto-Lock Guard** | `$59` one-time or `$15/mo` rental | `AccessRights.None` | Balance-based (FTMO) & trailing equity HWM (FundedNext) drawdown guard with soft warnings, auto-close/cancel/lock enforcement, weekend-safe rollover, chart HUD & SHA-256 hash-chained CSV audit ledger in `LocalStorage` |
 | **Visual One-Click Position-Size & Risk-Reward Calculator Panel** | `$39` one-time or `$9/mo` rental | `AccessRights.None` | Draggable SL/TP chart lines with strict volume-step floor rounding across FX (`EURUSD`, `USDJPY`), Gold (`XAUUSD`) & Indices (`US30`, `NAS100`), spread/commission deduction, min-lot floor & margin guards, partial TP planner & guarded 1-click Buy/Sell |
-| **Automated Execution Slippage & Trade Journal CSV/HTML Exporter** | `$49` one-time or `$12/mo` rental | `AccessRights.FileSystem` | Favorable (`+`) vs. adverse (`-`) slippage tracking in pips & cash, Win Rate, Profit Factor, Expectancy (`$`/`R`), Sharpe-like consistency (`DecimalSqrt`), UTC session & symbol breakdowns, formula-safe RFC 4180 CSV & CSP-hardened offline HTML5 dashboards |
+| **Automated Execution Slippage & Trade Journal CSV/HTML Exporter** | `$49` one-time or `$12/mo` rental | `AccessRights.FullAccess` *(local export only; `.NET 6+` SDK)* | Favorable (`+`) vs. adverse (`-`) slippage tracking in pips & cash, Win Rate, Profit Factor, Expectancy (`$`/`R`), Sharpe-like consistency (`DecimalSqrt`), UTC session & symbol breakdowns, formula-safe RFC 4180 CSV & CSP-hardened offline HTML5 dashboards |
 ---
 
 ## Support & Security Contact
