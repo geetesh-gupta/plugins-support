@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hosted Remote MCP Servers — Geetesh Gupta</title>
+  <meta name="description" content="Five hosted Streamable HTTP MCP servers for DevSecOps, supply-chain CVE auditing, TPRM vendor trust watching, SaaS pricing diffs, and app marketplace intelligence." />
+  <link rel="canonical" href="https://geetesh-gupta.github.io/plugins-support/mcp.html" />
+  <style>
+    :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#4f46e5; --card:#f8fafc; --code-bg:#0f172a; --code-fg:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.6; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 20px; position: sticky; top: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); }
+    nav { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 700; color: var(--fg); text-decoration: none; font-size: 16px; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .links a:hover, .links a[aria-current="page"] { color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.2; }
+    h2 { font-size: 22px; margin: 32px 0 12px; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { margin: 0; font-size: 18px; }
+    .endpoint { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #eef2ff; color: #312e81; padding: 6px 10px; border-radius: 6px; word-break: break-all; }
+    .badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-row img { height: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./index.html">Geetesh Gupta — Apps &amp; Plugins</a>
+      <div class="links">
+        <a href="./index.html">Home</a>
+        <a href="./mcp.html" aria-current="page">MCP Servers</a>
+        <a href="./blog/index.html">Blog</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./privacy.html">Privacy policy</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Hosted Remote MCP Servers</h1>
+    <p>Five production Streamable HTTP Model Context Protocol (MCP) servers published by <strong>Geetesh Gupta</strong> on Apify Standby, the <strong>Official MCP Registry</strong> (<code>io.github.geetesh-gupta/*</code>), and verified on <strong>Glama</strong>. Connect directly from Claude Desktop, Claude Code, Cursor, VS Code, or n8n with zero local install.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Domain Security &amp; Stack Posture MCP</h3>
+        <p>Audits DNS (SPF, DMARC, CAA, MX), TLS expiry, HTTP security headers (0–100 grade), valid <code>/llms.txt</code> deployment, blocked AI bots, and CDN/framework stack.</p>
+        <div class="endpoint">https://geetesh-gupta--domain-posture-mcp.apify.actor/mcp</div>
+        <div class="badge-row">
+          <a href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/domain-posture-mcp" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/domain-posture-mcp/badges/score.svg" alt="Domain Security &amp; Stack Posture MCP connector on Glama" /></a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://apify.com/geetesh-gupta/domain-posture-mcp" rel="noopener">Apify Store</a>
+          <a class="btn btn-outline" href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/domain-posture-mcp" rel="noopener">Glama Listing</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>OSS Supply-Chain &amp; CVE Risk Auditor MCP</h3>
+        <p>Audits npm, PyPI, and crates.io packages or full manifests (up to 50 deps) against live OSV.dev CVEs, typosquat checks, and deterministic 0–100 risk grades.</p>
+        <div class="endpoint">https://geetesh-gupta--supply-chain-risk-mcp.apify.actor/mcp</div>
+        <div class="badge-row">
+          <a href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/supply-chain-risk-mcp" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/supply-chain-risk-mcp/badges/score.svg" alt="OSS Supply-Chain &amp; CVE Risk Auditor MCP connector on Glama" /></a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://apify.com/geetesh-gupta/supply-chain-risk-mcp" rel="noopener">Apify Store</a>
+          <a class="btn btn-outline" href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/supply-chain-risk-mcp" rel="noopener">Glama Listing</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>SaaS Trust Center &amp; TPRM Watcher MCP</h3>
+        <p>Recognizes Vanta, Drata, SafeBase, Whistic, and OneTrust trust centers, extracts SOC2/ISO/HIPAA certifications, deduplicates subprocessors, and flags high-risk jurisdictions.</p>
+        <div class="endpoint">https://geetesh-gupta--tprm-trust-watcher-mcp.apify.actor/mcp</div>
+        <div class="badge-row">
+          <a href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/tprm-trust-watcher-mcp" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/tprm-trust-watcher-mcp/badges/score.svg" alt="SaaS Trust Center &amp; TPRM Watcher MCP connector on Glama" /></a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://apify.com/geetesh-gupta/tprm-trust-watcher-mcp" rel="noopener">Apify Store</a>
+          <a class="btn btn-outline" href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/tprm-trust-watcher-mcp" rel="noopener">Glama Listing</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>SaaS Pricing &amp; Changelog Diff Radar MCP</h3>
+        <p>Monitors competitor SaaS pricing pages, changelogs, and legal terms with deterministic HTML normalization, multi-currency extraction, and semantic section diffs.</p>
+        <div class="endpoint">https://geetesh-gupta--saas-change-radar-mcp.apify.actor/mcp</div>
+        <div class="badge-row">
+          <a href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/saas-change-radar-mcp" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/saas-change-radar-mcp/badges/score.svg" alt="SaaS Pricing &amp; Changelog Diff Radar MCP connector on Glama" /></a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://apify.com/geetesh-gupta/saas-change-radar-mcp" rel="noopener">Apify Store</a>
+          <a class="btn btn-outline" href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/saas-change-radar-mcp" rel="noopener">Glama Listing</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Marketplace &amp; App Store Intel MCP</h3>
+        <p>Normalized competitive intelligence across JetBrains, Atlassian (Forge vs. legacy Connect), Chrome Web Store, and Shopify App Store with <code>weaknessScore</code> ranking.</p>
+        <div class="endpoint">https://geetesh-gupta--marketplace-intel-mcp.apify.actor/mcp</div>
+        <div class="badge-row">
+          <a href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/marketplace-intel-mcp" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/marketplace-intel-mcp/badges/score.svg" alt="Marketplace &amp; App Store Intel MCP connector on Glama" /></a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://apify.com/geetesh-gupta/marketplace-intel-mcp" rel="noopener">Apify Store</a>
+          <a class="btn btn-outline" href="https://glama.ai/mcp/connectors/io.github.geetesh-gupta/marketplace-intel-mcp" rel="noopener">Glama Listing</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>Quick Connect (Claude Desktop / Cursor / VS Code)</h2>
+    <p>All 5 endpoints use standard Streamable HTTP with Bearer authentication (Apify's free tier includes US$5/mo in platform credits):</p>
+    <pre><code>{
+  "mcpServers": {
+    "domain-posture": {
+      "url": "https://geetesh-gupta--domain-posture-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+  </main>
+  <footer>
+    &copy; 2026 Geetesh Gupta &middot; <a href="./blog/index.html">Blog</a> &middot; <a href="./llms.txt">llms.txt</a> &middot; <a href="./privacy.html">Privacy policy</a> &middot; <a href="./support.html">Support</a> &middot; <a href="mailto:geeteshgupta98@gmail.com">geeteshgupta98@gmail.com</a>
+  </footer>
+</body>
+</html>
