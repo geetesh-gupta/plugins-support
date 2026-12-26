@@ -7,6 +7,7 @@
 ![Framer Marketplace](https://img.shields.io/badge/marketplace-Framer-0055FF)
 ![Freshworks Marketplace](https://img.shields.io/badge/marketplace-Freshworks-25C16F)
 ![Apify Store](https://img.shields.io/badge/marketplace-Apify%20Store-FF9013)
+![Atlassian Marketplace](https://img.shields.io/badge/marketplace-Atlassian%20Forge-0052CC)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -101,6 +102,18 @@ All 13 Apify Store Actors are dual-mode **Standby MCP Servers (`/mcp`) and Batch
 | **Sitemap, Redirect Chain & Broken-Link Auditor MCP** | `$0.002` / `url-check` (`$2.00 / 1,000`) | `audit_sitemap_links`, `trace_redirect_chain` | Recursive XML sitemap parsing, manual redirect chain tracing with per-hop TTFB & SSRF checks, loop detection & broken `4xx`/`5xx` link summaries | [Listing](https://apify.com/geetesh-gupta/sitemap-link-auditor-mcp) | [Guide](./docs/apify/sitemap-link-auditor-mcp/README.md) | [Changelog](./docs/apify/sitemap-link-auditor-mcp/CHANGELOG.md) |
 | **FDA Recalls, Approvals & ClinicalTrials Intel MCP** | `$0.010` / `reg-query` (`$10.00 / 1,000`) | `search_fda_recalls`, `search_clinical_trials` | openFDA drug/device recalls & Drugs@FDA lookups with Class I severity flags plus ClinicalTrials.gov API v2 study search & normalization | [Listing](https://apify.com/geetesh-gupta/fda-trials-intel-mcp) | [Guide](./docs/apify/fda-trials-intel-mcp/README.md) | [Changelog](./docs/apify/fda-trials-intel-mcp/CHANGELOG.md) |
 | **Wayback Machine Historical Snapshot & Diff MCP** | `$0.015` / `archive-diff` (`$15.00 / 1,000`) | `list_wayback_snapshots`, `diff_wayback_snapshots` | Internet Archive CDX snapshot discovery, toolbar-free (`id_`) HTML retrieval & heading-aligned historical semantic diffing | [Listing](https://apify.com/geetesh-gupta/web-archive-diff-mcp) | [Guide](./docs/apify/web-archive-diff-mcp/README.md) | [Changelog](./docs/apify/web-archive-diff-mcp/CHANGELOG.md) |
+
+---
+
+## Atlassian Marketplace (Pure Forge Cloud Apps)
+
+All three Atlassian Cloud apps are **100% Pure Atlassian Forge (`Runs on Atlassian`)** running on `nodejs22.x` with UI Kit 2 (`render: native`), **zero `permissions.external` egress**, zero publisher backend servers, zero telemetry, and native Paid via Atlassian billing (free for up to 10 users, 30-day free trial, annual = 10× monthly).
+
+| App | Products | Pricing (11–100 users) | Scopes Posture | Summary |
+| --- | --- | --- | --- | --- |
+| **Inline Comments Hub for Confluence** | Confluence Cloud | Free ≤10 users · **$1.00/user/mo** (annual $10/user/yr; volume discount >100) | Strictly read-only (`asUser()`) | Space & Global hubs to search, filter, age-sort, jump directly to, and export unresolved inline comments (`CONFCLOUD-36602`) with 5m cache & formula-safe CSV |
+| **AI-Safe Secret & PII Guard for Jira & Confluence** | Jira Cloud + Confluence Cloud | Free ≤10 users · **$1.50/user/mo** (annual $15/user/yr; security/compliance) | Strictly read-only | Real-time Rovo-Ready AI-Hygiene Score (0–100, A–F) detecting AWS/GitHub/Stripe/Slack tokens, JWTs, PEM keys, DB URIs, cards (Luhn), SSN, PAN & IBAN with redaction-first storage |
+| **Page Expiry & Compliance Recertification Lite** | Confluence Cloud | Free ≤10 users · **$1.25/user/mo** (annual $12.50/user/yr; volume discount >100) | Read + reminder comment | ISO 27001 / SOC 2 review cycles (30/90/180/365d), 1-click recertification log (cap 50), 7-day anti-spam daily sweep & formula-safe CSV exports |
 ---
 
 ## Support & Security Contact

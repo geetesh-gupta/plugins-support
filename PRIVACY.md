@@ -1,12 +1,12 @@
 # Privacy Policy — Zero-Telemetry & Local-First Data Residency
 
 **Effective Date:** December 25, 2026  
-**Last Updated:** December 25, 2026  
+**Last Updated:** December 26, 2026  
 **Publisher:** Geetesh Gupta (independent individual developer)  
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, and the **Apify Store**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, the **Apify Store**, and the **Atlassian Marketplace**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -46,6 +46,11 @@ Apify Store (Standby MCP Actors):
 - **FDA Recalls, Approvals & ClinicalTrials Intel MCP** (`fda-trials-intel-mcp`)
 - **Wayback Machine Historical Snapshot & Diff MCP** (`web-archive-diff-mcp`)
 
+Atlassian Marketplace (Pure Forge Cloud Apps — `Runs on Atlassian`, Zero External Egress):
+- **Inline Comments Hub for Confluence** (`ari:cloud:ecosystem::app/5ac2cd29-cae7-44a5-a495-d940e0a5684e`)
+- **AI-Safe Secret & PII Guard for Jira & Confluence** (`ari:cloud:ecosystem::app/4d4af5d8-7faf-468c-807b-75d322d46eff`)
+- **Page Expiry & Compliance Recertification Lite** (`ari:cloud:ecosystem::app/bbc87d58-3fc0-46fc-8392-dd305ad7381a`)
+
 ---
 
 ## 1. Core Privacy Guarantees
@@ -69,6 +74,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
 | **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
 | **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` and `tprm-trust-watcher-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
+| **Atlassian Marketplace** | Atlassian Forge Cloud (`nodejs22.x`, UI Kit 2 `render: native`, `Runs on Atlassian`) | Tenant-scoped Atlassian Forge Storage (`@forge/kvs`) only | **None** (zero `permissions.external` entries) | None (Atlassian Cloud hosts runtime, Data Residency & billing natively) |
 
 ---
 
@@ -123,6 +129,18 @@ Applies to all 13 published Standby MCP Actors: **Domain Security & Stack Postur
 - **Public-Data-Only Fetching & Transparent User-Agents:** Actors fetch publicly accessible web pages, DNS/TLS/RDAP/Certificate Transparency records, open-source package registries and OSV advisories, public regulatory APIs (openFDA, ClinicalTrials.gov v2), Wayback Machine archives, and software marketplace listings only. Standard Actors identify transparently as `GGToolsBot/1.0 (+https://github.com/geetesh-gupta/plugins-support)`. **`sec-edgar-intel-mcp`** complies with SEC EDGAR public API fair-access rules by sending `User-Agent: GeeteshGupta ResearchBot (geeteshgupta98@gmail.com)` and enforcing `<= 8` requests/second via an internal token-bucket rate limiter.
 - **Caller-Owned Optional Snapshots:** Eleven of the thirteen Actors persist no cross-run state (inline inputs such as OpenAPI specs or dependency manifests are processed strictly in memory). **`saas-change-radar-mcp`** and **`tprm-trust-watcher-mcp`** store optional normalized baselines **solely inside the caller's own Apify Key-Value Store**, or run 100% statelessly when callers pass `previousSnapshotJson` / `previousReportJson`.
 - **Fair Native Pay-Per-Event Billing:** Billing is handled natively by Apify Store Pay-Per-Event (`$0` actor start, Store tier discounts enabled). Validation failures, SSRF rejections, `404`/`429` responses, malformed sitemaps/specs, and upstream `4xx`/`5xx` errors incur **zero** PPE charges.
+
+### 3.6 Atlassian Marketplace (Pure Forge Cloud Apps — `Runs on Atlassian`)
+
+Applies to **Inline Comments Hub for Confluence**, **AI-Safe Secret & PII Guard for Jira & Confluence**, and **Page Expiry & Compliance Recertification Lite**.
+
+- **100% Pure Atlassian Forge (`Runs on Atlassian`):** All three apps execute strictly inside Atlassian Cloud (`nodejs22.x`, UI Kit 2 `render: native`) with **zero `permissions.external` entries** (zero external fetch, images, scripts, styles, frames, or fonts). Geetesh Gupta operates **no external backend servers, no proxy APIs, no databases, and no telemetry** for these apps.
+- **Data Residency & Native Storage:** All app data (short-lived 5-minute TTL comment cache, masked finding metadata, or page review policies and the latest 50 recertification entries per page) resides exclusively inside your tenant's **Atlassian Forge Storage (`@forge/kvs`)**, inheriting Atlassian Cloud encryption and Data Residency guarantees automatically.
+- **Least-Privilege Scopes & Zero-Leak Hygiene:**
+  - **Inline Comments Hub for Confluence** requests strictly read-only Confluence scopes (`storage:app`, `read:page:confluence`, `read:comment:confluence`, `read:space:confluence`, `read:user:confluence`) and queries Confluence via `asUser()` so page restrictions are respected automatically.
+  - **AI-Safe Secret & PII Guard** requests read-only Jira/Confluence scopes (`storage:app`, `read:jira-work`, `read:page:confluence`, `read:space:confluence`, `read:confluence-content.summary`) and follows a strict **redaction-first invariant**: raw secrets, tokens, keys, and PII are **never** written to `@forge/kvs`, logs, UI views, or CSV exports — only masked snippets and non-reversible SHA-256 fingerprints are stored.
+  - **Page Expiry & Compliance Recertification Lite** requests `storage:app`, `read:page:confluence`, `read:space:confluence`, `read:user:confluence`, and `write:comment:confluence` (solely for 7-day rate-limited compliance reminder comments during the daily scheduled sweep; deleted/archived pages are pruned automatically).
+- **Formula-Safe Exports & Native Billing:** All CSV exports neutralize spreadsheet formula-injection prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`) with RFC 4180 quoting. Subscription billing (Paid via Atlassian) and 30-day free trials are handled natively by Atlassian Marketplace.
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -140,7 +158,7 @@ Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plu
 
 Data processed by a plugin or module touches only:
 
-1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), or **ephemeral Apify Cloud containers, run datasets, and optional caller-owned Apify Key-Value Store** (for Apify Store Actors), governed by your environment controls;
+1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), **ephemeral Apify Cloud containers, run datasets, and optional caller-owned Apify Key-Value Store** (for Apify Store Actors), or **your tenant's Atlassian Cloud Forge runtime and `@forge/kvs` storage** (for Atlassian Marketplace Forge apps), governed by your environment controls;
 2. **Polar.sh** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, or CMS content (static plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
 3. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
@@ -148,7 +166,7 @@ Data processed by a plugin or module touches only:
 
 ## 6. Data Retention & Deletion
 
-- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data), or your Apify account (delete ephemeral run datasets or Key-Value Store baseline records for `saas-change-radar-mcp` and `tprm-trust-watcher-mcp` directly in the Apify Console at any time; or run them statelessly via `previousSnapshotJson` / `previousReportJson`).
+- **Plugin Runtime Data:** Controlled entirely by you on your local workstation (uninstall the plugin or delete local project files at any time), your Odoo instance, your Freshworks instance (uninstalling a Freshworks app automatically removes its built-in `$db` app data), your Atlassian Cloud site (uninstalling a Forge app removes its tenant-scoped `@forge/kvs` data per Atlassian Forge platform guarantees), or your Apify account (delete ephemeral run datasets or Key-Value Store baseline records for `saas-change-radar-mcp` and `tprm-trust-watcher-mcp` directly in the Apify Console at any time; or run them statelessly via `previousSnapshotJson` / `previousReportJson`).
 - **Support Emails:** Retained only as long as reasonably necessary to resolve the inquiry and maintain support continuity, and **deleted upon request within 30 calendar days** when requested via [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com).
 - **Public GitHub Issues:** May be edited or deleted directly by the author via GitHub, or redacted upon request if sensitive information is accidentally posted.
 
