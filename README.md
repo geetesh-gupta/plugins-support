@@ -114,6 +114,20 @@ All three Atlassian Cloud apps are **100% Pure Atlassian Forge (`Runs on Atlassi
 | **Inline Comments Hub for Confluence** | Confluence Cloud | Free ≤10 users · **$1.00/user/mo** (annual $10/user/yr; volume discount >100) | Strictly read-only (`asUser()`) | Space & Global hubs to search, filter, age-sort, jump directly to, and export unresolved inline comments (`CONFCLOUD-36602`) with 5m cache & formula-safe CSV |
 | **AI-Safe Secret & PII Guard for Jira & Confluence** | Jira Cloud + Confluence Cloud | Free ≤10 users · **$1.50/user/mo** (annual $15/user/yr; security/compliance) | Strictly read-only | Real-time Rovo-Ready AI-Hygiene Score (0–100, A–F) detecting AWS/GitHub/Stripe/Slack tokens, JWTs, PEM keys, DB URIs, cards (Luhn), SSN, PAN & IBAN with redaction-first storage |
 | **Page Expiry & Compliance Recertification Lite** | Confluence Cloud | Free ≤10 users · **$1.25/user/mo** (annual $12.50/user/yr; volume discount >100) | Read + reminder comment | ISO 27001 / SOC 2 review cycles (30/90/180/365d), 1-click recertification log (cap 50), 7-day anti-spam daily sweep & formula-safe CSV exports |
+
+---
+
+## Chrome Web Store & Microsoft Edge Add-ons (MV3 Extensions)
+
+All five browser extensions are **100% local-first Manifest V3 extensions** containing **zero telemetry, zero analytics, zero remote executable code, and zero `<all_urls>` host permissions**. Optional Pro license validation goes directly to Polar.sh / Paddle sending **only** your user-entered license key with a 7-day offline grace cache.
+
+| Extension | Pricing | Permissions Posture | Summary |
+| --- | --- | --- | --- |
+| **AI Chat PII & Secret Paste-Shield** | Free (20 scans/day) · Pro `$7/mo` or `$49/yr` · Team (5 seats) `$29/mo` | `storage` + 6 AI hosts only | Local paste/submit DLP interception for AWS/GCP/GitHub/OpenAI/Stripe/Slack keys, JWTs, PEMs, Luhn cards, SSN, PAN, Verhoeff Aadhaar, emails & custom regex with reversible tab-only unmask |
+| **AI Folders & Prompt Vault (Local-First)** | Free (3 folders, 10 prompts) · Pro `$6/mo` or `$45/yr` | `storage` + 3 AI hosts only | Unified IndexedDB vault across ChatGPT, Claude & Gemini with nested folders, pins, `/slash` `{{variable}}` prompts, local search & Markdown/JSON/PDF export |
+| **Agency QA, WCAG & SEO Pre-Launch Gate** | Free (5 audits/day) · Pro `$9/mo` or `$69/yr` · Agency `$29/mo` | `activeTab`, `scripting`, `storage` (0 host perms) | Deterministic WCAG 2.1 contrast math, heading hierarchy, alt/oversized images, SEO/OG cards, viewport presets & XSS-safe standalone HTML/JSON QA certificates |
+| **Offline API, JSON & HAR Diff DevTools** | Free (basic viewer) · Pro `$7/mo` or `$29 lifetime` | `storage` + `devtools_page` (0 host perms) | In-memory DevTools XHR/Fetch/GraphQL inspector, structural JSON diff, TypeScript & JSON Schema codegen, safe jq-like filter & PII/auth-header-sanitized HAR export |
+| **Multi-Tenant Session & Cookie Switcher** | Free (2 profiles/domain) · Pro `$8/mo` or `$59/yr` | `activeTab`, `cookies`, `scripting`, `storage` (per-origin optional) | Web Crypto PBKDF2 (310k) + AES-256-GCM encrypted per-domain cookie & storage profile switching with color badges and zero cloud sync |
 ---
 
 ## Support & Security Contact

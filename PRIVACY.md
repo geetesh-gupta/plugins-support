@@ -6,7 +6,7 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, the **Apify Store**, and the **Atlassian Marketplace**:
+This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, the **Apify Store**, the **Atlassian Marketplace**, and the **Chrome Web Store & Microsoft Edge Add-ons**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -51,6 +51,13 @@ Atlassian Marketplace (Pure Forge Cloud Apps — `Runs on Atlassian`, Zero Exter
 - **AI-Safe Secret & PII Guard for Jira & Confluence** (`ari:cloud:ecosystem::app/4d4af5d8-7faf-468c-807b-75d322d46eff`)
 - **Page Expiry & Compliance Recertification Lite** (`ari:cloud:ecosystem::app/bbc87d58-3fc0-46fc-8392-dd305ad7381a`)
 
+Chrome Web Store & Microsoft Edge Add-ons (100% Local-First MV3 Extensions — Zero `<all_urls>`):
+- **AI Chat PII & Secret Paste-Shield** (`ai-pii-paste-shield`)
+- **AI Folders & Prompt Vault (Local-First)** (`ai-folders-prompt-vault`)
+- **Agency QA, WCAG & SEO Pre-Launch Gate** (`agency-qa-wcag-inspector`)
+- **Offline API, JSON & HAR Diff DevTools** (`offline-api-json-diff-devtools`)
+- **Multi-Tenant Session & Cookie Switcher** (`multi-tenant-session-switcher`)
+
 ---
 
 ## 1. Core Privacy Guarantees
@@ -75,6 +82,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
 | **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` and `tprm-trust-watcher-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
 | **Atlassian Marketplace** | Atlassian Forge Cloud (`nodejs22.x`, UI Kit 2 `render: native`, `Runs on Atlassian`) | Tenant-scoped Atlassian Forge Storage (`@forge/kvs`) only | **None** (zero `permissions.external` entries) | None (Atlassian Cloud hosts runtime, Data Residency & billing natively) |
+| **Chrome Web Store & Edge Add-ons** | Local user browser (Manifest V3 — zero `<all_urls>`, zero remote code) | Browser `chrome.storage.local`, IndexedDB, & volatile tab `sessionStorage` | **None** (optional Pro license validation sends only license key to Polar.sh / Paddle; zero page/prompt/cookie data transmitted) | Polar.sh / Paddle (Merchant of Record, optional license key validation only) |
 
 ---
 
@@ -141,6 +149,15 @@ Applies to **Inline Comments Hub for Confluence**, **AI-Safe Secret & PII Guard 
   - **AI-Safe Secret & PII Guard** requests read-only Jira/Confluence scopes (`storage:app`, `read:jira-work`, `read:page:confluence`, `read:space:confluence`, `read:confluence-content.summary`) and follows a strict **redaction-first invariant**: raw secrets, tokens, keys, and PII are **never** written to `@forge/kvs`, logs, UI views, or CSV exports — only masked snippets and non-reversible SHA-256 fingerprints are stored.
   - **Page Expiry & Compliance Recertification Lite** requests `storage:app`, `read:page:confluence`, `read:space:confluence`, `read:user:confluence`, and `write:comment:confluence` (solely for 7-day rate-limited compliance reminder comments during the daily scheduled sweep; deleted/archived pages are pruned automatically).
 - **Formula-Safe Exports & Native Billing:** All CSV exports neutralize spreadsheet formula-injection prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`) with RFC 4180 quoting. Subscription billing (Paid via Atlassian) and 30-day free trials are handled natively by Atlassian Marketplace.
+
+### 3.7 Chrome Web Store & Microsoft Edge Add-ons (100% Local-First MV3 Extensions)
+
+Applies to **AI Chat PII & Secret Paste-Shield** (`ai-pii-paste-shield`), **AI Folders & Prompt Vault (Local-First)** (`ai-folders-prompt-vault`), **Agency QA, WCAG & SEO Pre-Launch Gate** (`agency-qa-wcag-inspector`), **Offline API, JSON & HAR Diff DevTools** (`offline-api-json-diff-devtools`), and **Multi-Tenant Session & Cookie Switcher** (`multi-tenant-session-switcher`).
+
+- **100% Browser-Local Execution:** All secret/PII scanning, reversible placeholder unmasking, folder/prompt IndexedDB storage, WCAG/SEO DOM audits, JSON/GraphQL diffing, codegen, HAR sanitization, and AES-256-GCM cookie/storage encryption execute **exclusively inside your browser** on your workstation with zero remote executable code.
+- **Zero `<all_urls>` & Least-Privilege Permissions:** None of the five extensions request `<all_urls>` or `*://*/*` at install time. Paste-Shield runs strictly on 6 named AI chat hosts; Folders & Prompt Vault runs strictly on 3 named AI chat hosts; Agency QA runs solely via `activeTab` + `scripting` on user click; Offline API Diff runs solely inside DevTools with zero host permissions; Session Switcher requests per-origin access only when you explicitly click Save or Switch for that origin.
+- **Zero-Leak Secret & Encryption Hygiene:** Paste-Shield stores placeholder reversal maps exclusively in volatile tab `sessionStorage` and writes only anonymized category/count metadata (never raw secrets or PII) to local audit logs. Session Switcher derives AES-256-GCM keys via PBKDF2-SHA256 (310,000 iterations) with fresh random 16-byte salts and 12-byte IVs and never persists your passphrase.
+- **Optional License Validation Only (Polar.sh / Paddle):** Free features and the 7-day local trial make zero outbound network requests. Only if you click **Activate License** does the extension send an allowlisted request directly to `api.polar.sh` (or configured Paddle endpoint) containing **only** the license key and organization/product ID, cached locally for a 7-day offline grace window. Zero prompts, DOM content, API payloads, headers, or cookies are ever transmitted.
 ---
 
 ## 4. Voluntary Support Correspondence
@@ -159,7 +176,7 @@ Geetesh Gupta operates **zero publisher-managed sub-processors** for runtime plu
 Data processed by a plugin or module touches only:
 
 1. **Your local workstation and JetBrains IDE** (for JetBrains Marketplace plugins), **your own Odoo 18/19 instance and PostgreSQL database** (for Odoo Apps Store modules), **your local browser inside the Framer Editor iframe** (for Framer Marketplace plugins), **your Freshdesk / Freshservice instance and Freshworks built-in `$db`** (for Freshworks Marketplace apps), **ephemeral Apify Cloud containers, run datasets, and optional caller-owned Apify Key-Value Store** (for Apify Store Actors), or **your tenant's Atlassian Cloud Forge runtime and `@forge/kvs` storage** (for Atlassian Marketplace Forge apps), governed by your environment controls;
-2. **Polar.sh** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, or CMS content (static plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
+2. **Polar.sh / Paddle** (Merchant of Record), contacted **solely** when you voluntarily enter a Pro license key in a Framer Marketplace plugin or Chrome/Edge extension — receiving only the allowlisted license validation payload (`key`, `organization_id`, and optional `benefit_id` / `activation_id`) and **never** receiving site, project, prompt, DOM, API, cookie, or CMS content (static Framer plugin bundles are hosted on Cloudflare Pages / GitHub Pages); and
 3. **GitHub / Gmail**, solely when you voluntarily open a public issue or email [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com) for support.
 
 ---
