@@ -7,6 +7,13 @@
     <description>Practical developer guides on local-first IDE plugins, CI/SQL pipelines, and hosted MCP servers.</description>
     <language>en-us</language>
     <item>
+      <title>I audited 30 top dev domains for /llms.txt and security headers: what broke</title>
+      <link>https://geetesh-gupta.github.io/plugins-support/blog/audited-30-saas-domains-llms-txt-security-headers.html</link>
+      <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/audited-30-saas-domains-llms-txt-security-headers.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Live Dec 2026 audit of 30 top developer SaaS domains: 83% serve /llms.txt (while OpenAI and Anthropic return 404), 30% omit root CSP headers, and size swings from 415 bytes to 65 KB.</description>
+    </item>
+    <item>
       <title>Stop pushing 12 &#x27;fix jenkinsfile&#x27; commits: validating Declarative Pipelines locally</title>
       <link>https://geetesh-gupta.github.io/plugins-support/blog/validate-jenkinsfile-offline-locally.html</link>
       <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/validate-jenkinsfile-offline-locally.html</guid>
