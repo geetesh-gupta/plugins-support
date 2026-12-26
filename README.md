@@ -8,6 +8,7 @@
 ![Freshworks Marketplace](https://img.shields.io/badge/marketplace-Freshworks-25C16F)
 ![Apify Store](https://img.shields.io/badge/marketplace-Apify%20Store-FF9013)
 ![Atlassian Marketplace](https://img.shields.io/badge/marketplace-Atlassian%20Forge-0052CC)
+![cTrader Store](https://img.shields.io/badge/marketplace-cTrader%20Store-009345)
 ![Published Plugins](https://img.shields.io/badge/live%20plugins-6-0E8A16)
 
 Welcome to the unified public **documentation, privacy policy, changelog, and issue tracking hub** for published software plugins by **Geetesh Gupta**.
@@ -130,6 +131,18 @@ All five browser extensions are **100% local-first Manifest V3 extensions** cont
 | **Agency QA, WCAG & SEO Pre-Launch Gate** | Free (5 audits/day) · Pro `$9/mo` or `$69/yr` · Agency `$29/mo` | `activeTab`, `scripting`, `storage` (0 host perms) | Deterministic WCAG 2.1 contrast math, heading hierarchy, alt/oversized images, SEO/OG cards, viewport presets & XSS-safe standalone HTML/JSON QA certificates |
 | **Offline API, JSON & HAR Diff DevTools** | Free (basic viewer) · Pro `$7/mo` or `$29 lifetime` | `storage` + `devtools_page` (0 host perms) | In-memory DevTools XHR/Fetch/GraphQL inspector, structural JSON diff, TypeScript & JSON Schema codegen, safe jq-like filter & PII/auth-header-sanitized HAR export |
 | **Multi-Tenant Session & Cookie Switcher** | Free (2 profiles/domain) · Pro `$8/mo` or `$59/yr` | `activeTab`, `cookies`, `scripting`, `storage` (per-origin optional) | Web Crypto PBKDF2 (310k) + AES-256-GCM encrypted per-domain cookie & storage profile switching with color badges and zero cloud sync |
+
+---
+
+## cTrader Store (Offline C# Risk & Journal Utilities)
+
+All three cTrader Automate utilities are **100% offline, zero-telemetry deterministic risk-management, position-sizing, and execution-analytics tools** built with pure 128-bit C# `decimal` arithmetic (zero `double`/`float` rounding drift, zero external NuGet runtime dependencies). Deterministic utilities only — not financial advice and never "profit bots."
+
+| Utility | Pricing | AccessRights | Summary |
+| --- | --- | :---: | --- |
+| **Prop-Firm Daily Drawdown & Max-Loss Auto-Lock Guard** | `$59` one-time or `$15/mo` rental | `AccessRights.None` | Balance-based (FTMO) & trailing equity HWM (FundedNext) drawdown guard with soft warnings, auto-close/cancel/lock enforcement, weekend-safe rollover, chart HUD & SHA-256 hash-chained CSV audit ledger in `LocalStorage` |
+| **Visual One-Click Position-Size & Risk-Reward Calculator Panel** | `$39` one-time or `$9/mo` rental | `AccessRights.None` | Draggable SL/TP chart lines with strict volume-step floor rounding across FX (`EURUSD`, `USDJPY`), Gold (`XAUUSD`) & Indices (`US30`, `NAS100`), spread/commission deduction, min-lot floor & margin guards, partial TP planner & guarded 1-click Buy/Sell |
+| **Automated Execution Slippage & Trade Journal CSV/HTML Exporter** | `$49` one-time or `$12/mo` rental | `AccessRights.FileSystem` | Favorable (`+`) vs. adverse (`-`) slippage tracking in pips & cash, Win Rate, Profit Factor, Expectancy (`$`/`R`), Sharpe-like consistency (`DecimalSqrt`), UTC session & symbol breakdowns, formula-safe RFC 4180 CSV & CSP-hardened offline HTML5 dashboards |
 ---
 
 ## Support & Security Contact

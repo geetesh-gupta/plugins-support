@@ -6,7 +6,7 @@
 **Contact:** [geeteshgupta98@gmail.com](mailto:geeteshgupta98@gmail.com)  
 **Canonical Policy URL:** `https://github.com/geetesh-gupta/plugins-support/blob/main/PRIVACY.md`
 
-This Privacy Policy covers all plugins and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, the **Apify Store**, the **Atlassian Marketplace**, and the **Chrome Web Store & Microsoft Edge Add-ons**:
+This Privacy Policy covers all plugins, apps, utilities, and modules released independently by **Geetesh Gupta** on the **JetBrains Marketplace**, the **Odoo Apps Store**, the **Framer Marketplace**, the **Freshworks Marketplace**, the **Apify Store**, the **Atlassian Marketplace**, the **Chrome Web Store & Microsoft Edge Add-ons**, the **Canva Apps Marketplace**, and the **cTrader Store**:
 
 JetBrains Marketplace:
 - **ConfigShift Pro**
@@ -65,6 +65,11 @@ Canva Apps Marketplace (100% Client-Side Local Apps — Zero Developer Servers, 
 - **Brand WCAG Audit** (`AAHOGEDsWdY`)
 - **Vector SVG FX Lab** (`AAHOGJ870Y0`)
 
+cTrader Store (100% Offline C# Risk & Analytics Utilities — Zero Developer Servers, Zero Telemetry):
+- **Prop-Firm Daily Drawdown & Max-Loss Auto-Lock Guard** (`PropDrawdownGuardRobot`)
+- **Visual One-Click Position-Size & Risk-Reward Calculator Panel** (`RiskLotCalculatorRobot`)
+- **Automated Execution Slippage & Trade Journal CSV/HTML Exporter** (`SlippageJournalRobot`)
+
 ---
 
 ## 1. Core Privacy Guarantees
@@ -90,6 +95,7 @@ Every published plugin covered by this policy is architected around strict minim
 | **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` and `tprm-trust-watcher-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
 | **Atlassian Marketplace** | Atlassian Forge Cloud (`nodejs22.x`, UI Kit 2 `render: native`, `Runs on Atlassian`) | Tenant-scoped Atlassian Forge Storage (`@forge/kvs`) only | **None** (zero `permissions.external` entries) | None (Atlassian Cloud hosts runtime, Data Residency & billing natively) |
 | **Chrome Web Store & Edge Add-ons** | Local user browser (Manifest V3 — zero `<all_urls>`, zero remote code) | Browser `chrome.storage.local`, IndexedDB, & volatile tab `sessionStorage` | **None** (optional Pro license validation sends only license key to Polar.sh / Paddle; zero page/prompt/cookie data transmitted) | Polar.sh / Paddle (Merchant of Record, optional license key validation only) |
+| **cTrader Store** | Local user workstation (inside cTrader Desktop / Automate) | Local cTrader `LocalStorage` (`PropDrawdownGuardRobot`) or local user-chosen export folder (`SlippageJournalRobot`); zero storage for `RiskLotCalculatorRobot` | **None** | None (cTrader Store handles licensing and billing natively) |
 
 ---
 
@@ -165,6 +171,17 @@ Applies to **AI Chat PII & Secret Paste-Shield** (`ai-pii-paste-shield`), **AI F
 - **Zero `<all_urls>` & Least-Privilege Permissions:** None of the five extensions request `<all_urls>` or `*://*/*` at install time. Paste-Shield runs strictly on 6 named AI chat hosts; Folders & Prompt Vault runs strictly on 3 named AI chat hosts; Agency QA runs solely via `activeTab` + `scripting` on user click; Offline API Diff runs solely inside DevTools with zero host permissions; Session Switcher requests per-origin access only when you explicitly click Save or Switch for that origin.
 - **Zero-Leak Secret & Encryption Hygiene:** Paste-Shield stores placeholder reversal maps exclusively in volatile tab `sessionStorage` and writes only anonymized category/count metadata (never raw secrets or PII) to local audit logs. Session Switcher derives AES-256-GCM keys via PBKDF2-SHA256 (310,000 iterations) with fresh random 16-byte salts and 12-byte IVs and never persists your passphrase.
 - **Optional License Validation Only (Polar.sh / Paddle):** Free features and the 7-day local trial make zero outbound network requests. Only if you click **Activate License** does the extension send an allowlisted request directly to `api.polar.sh` (or configured Paddle endpoint) containing **only** the license key and organization/product ID, cached locally for a 7-day offline grace window. Zero prompts, DOM content, API payloads, headers, or cookies are ever transmitted.
+
+### 3.8 cTrader Store (100% Offline cTrader Automate C# Utilities)
+
+Applies to **Prop-Firm Daily Drawdown & Max-Loss Auto-Lock Guard** (`PropDrawdownGuardRobot`), **Visual One-Click Position-Size & Risk-Reward Calculator Panel** (`RiskLotCalculatorRobot`), and **Automated Execution Slippage & Trade Journal CSV/HTML Exporter** (`SlippageJournalRobot`).
+
+- **100% Local Offline Execution & Zero Telemetry:** All three utilities execute strictly inside your local cTrader Desktop / Automate runtime with **zero external network calls**, **zero third-party NuGet runtime dependencies**, **zero analytics**, and **zero publisher backend servers**.
+- **Least-Privilege `AccessRights`:**
+  - `PropDrawdownGuardRobot` and `RiskLotCalculatorRobot` declare **`AccessRights.None`** (zero internet, zero filesystem, zero registry). `PropDrawdownGuardRobot` optionally persists its tamper-evident SHA-256 audit ledger CSV strictly inside cTrader's built-in `LocalStorage` (`LocalStorageScope.Instance`).
+  - `SlippageJournalRobot` declares **`AccessRights.FileSystem` only** (zero `Internet`, zero `Registry`, zero `FullAccess`), strictly to write user-initiated or daily-rollover RFC 4180 formula-safe CSV and self-contained offline HTML5 trade journals to your local export folder (default: `MyDocuments\GG_SlippageJournal`). Exported HTML dashboards include a strict `Content-Security-Policy` (`default-src 'none'; style-src 'unsafe-inline'; img-src data:;`) with zero external scripts, CDNs, or fonts.
+- **Native Store Licensing & Billing:** Licensing, trials, one-time purchases, and monthly rentals are handled natively by cTrader Store — Geetesh Gupta collects no payment card details, broker credentials, or trading account data.
+- **Deterministic Risk & Analytics Utility Disclaimer:** These utilities perform deterministic pure-`decimal` calculations and local record-keeping only; they do not provide financial advice, generate signals, or guarantee trading profits.
 ---
 
 ## 4. Voluntary Support Correspondence
