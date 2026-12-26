@@ -1,0 +1,35 @@
+# Geetesh Gupta — Independent Developer Plugins, MCP Servers & Templates
+
+> Local-first IDE plugins, hosted Streamable HTTP MCP servers, Railway production templates, and browser/creator utilities built and maintained by Geetesh Gupta.
+
+## Live Hosted MCP Servers (Streamable HTTP on Apify Standby & Official MCP Registry)
+- [Domain Security & Stack Posture MCP](https://apify.com/geetesh-gupta/domain-posture-mcp): Audit DNS (SPF/DMARC/CAA), TLS expiry, HTTP security grade (0-100), valid `/llms.txt` check, and tech stack. Endpoint: `https://geetesh-gupta--domain-posture-mcp.apify.actor/mcp` (`io.github.geetesh-gupta/domain-posture-mcp`)
+- [OSS Supply-Chain & CVE Risk Auditor MCP](https://apify.com/geetesh-gupta/supply-chain-risk-mcp): Audit npm, PyPI, and crates.io packages or manifests against live OSV.dev CVEs + typosquat detection. Endpoint: `https://geetesh-gupta--supply-chain-risk-mcp.apify.actor/mcp` (`io.github.geetesh-gupta/supply-chain-risk-mcp`)
+- [SaaS Trust Center & TPRM Watcher MCP](https://apify.com/geetesh-gupta/tprm-trust-watcher-mcp): Extract SOC2/ISO/HIPAA certifications, deduplicated subprocessors, and high-risk jurisdictions from Vanta/Drata/SafeBase trust centers. Endpoint: `https://geetesh-gupta--tprm-trust-watcher-mcp.apify.actor/mcp` (`io.github.geetesh-gupta/tprm-trust-watcher-mcp`)
+- [SaaS Pricing & Changelog Diff Radar MCP](https://apify.com/geetesh-gupta/saas-change-radar-mcp): Deterministic HTML normalization, multi-currency pricing extraction, and semantic section diffing. Endpoint: `https://geetesh-gupta--saas-change-radar-mcp.apify.actor/mcp` (`io.github.geetesh-gupta/saas-change-radar-mcp`)
+- [Marketplace & App Store Intel MCP](https://apify.com/geetesh-gupta/marketplace-intel-mcp): Normalized search & weaknessScore ranking across JetBrains, Atlassian (Forge vs Connect), Chrome Web Store, and Shopify. Endpoint: `https://geetesh-gupta--marketplace-intel-mcp.apify.actor/mcp` (`io.github.geetesh-gupta/marketplace-intel-mcp`)
+
+## Live JetBrains IDE Plugins (100% Offline, Zero Telemetry)
+- [Jenkinsfile Offline Studio](https://plugins.jetbrains.com/plugin/37752-jenkinsfile-offline-studio): Offline Declarative & Scripted Jenkinsfile validator, visual stage graph, and enterprise snippets.
+- [SQLFluff Studio Pro](https://plugins.jetbrains.com/plugin/37749-sqlfluff-studio-pro): Zero-temp stdin SQLFluff linter & auto-fixer with auto venv/poetry/uv/dbt detection and Alt+Enter quick-fixes.
+- [Commit Guardrails](https://plugins.jetbrains.com/plugin/37747-commit-guardrails): Pre-commit secret & PII detection inside IntelliJ's native commit dialog.
+- [Direnv Vault Pro](https://plugins.jetbrains.com/plugin/37748-direnv-vault-pro): Native JetBrains per-directory `.env` and direnv profile manager for Run Configurations.
+- [SARIF Security Hub](https://plugins.jetbrains.com/plugin/37777-sarif-security-hub): Offline SARIF viewer for Semgrep, Trivy, and CodeQL inside JetBrains IDEs.
+- [ConfigShift Pro](https://plugins.jetbrains.com/plugin/37746-configshift-pro): Environment config comparison and validation inside JetBrains IDEs.
+- [TeamBookmarks Vault](https://plugins.jetbrains.com/plugin/37778-teambookmarks-vault): Shareable, version-controlled code bookmarks for large repositories.
+- [Mongo DB Browser](https://plugins.jetbrains.com/plugin/20002-mongo-db-browser): Lightweight MongoDB client inside JetBrains IDEs (54,000+ downloads).
+- [JSON Browser](https://plugins.jetbrains.com/plugin/20013-json-browser): Fast tree viewer and navigator for large JSON payloads (4,500+ downloads).
+
+## Live Production Infrastructure Templates (Railway)
+- [n8n Queue Mode Cluster (Main + Workers + Redis + Postgres + S3)](https://railway.com/deploy/n8n-queue-mode-cluster-workers-redis-s3-): Horizontally scalable n8n Queue Mode stack with BullMQ Redis and S3 binary offloading.
+
+## Engineering Blog Posts
+- [Stop pushing 12 'fix jenkinsfile' commits: validating Declarative Pipelines locally](https://geetesh-gupta.github.io/plugins-support/blog/validate-jenkinsfile-offline-locally.html): Why IntelliJ flags valid Jenkinsfiles as Groovy errors, the 3 Declarative Pipeline traps that break CI builds, and how to catch them offline before pushing.
+- [Running SQLFluff in IntelliJ and DataGrip without .tmp clutter or broken venvs](https://geetesh-gupta.github.io/plugins-support/blog/sqlfluff-intellij-datagrip-zero-temp-files.html): How to pipe SQL buffers directly to SQLFluff over stdin so you stop littering dbt repos with .tmp files, auto-resolve uv/poetry/venv paths, and fix lint errors on save.
+
+## Support & Policies
+- [Support Hub](https://geetesh-gupta.github.io/plugins-support/support.html)
+- [Pricing](https://geetesh-gupta.github.io/plugins-support/pricing.html)
+- [Privacy Policy](https://geetesh-gupta.github.io/plugins-support/privacy.html)
+- [Terms of Service](https://geetesh-gupta.github.io/plugins-support/terms.html)
+- [GitHub Support Repository](https://github.com/geetesh-gupta/plugins-support)

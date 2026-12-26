@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Geetesh Gupta — Engineering Notes &amp; Plugin Guides</title>
+    <link>https://geetesh-gupta.github.io/plugins-support/blog/index.html</link>
+    <atom:link href="https://geetesh-gupta.github.io/plugins-support/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Practical developer guides on local-first IDE plugins, CI/SQL pipelines, and hosted MCP servers.</description>
+    <language>en-us</language>
+    <item>
+      <title>Stop pushing 12 &#x27;fix jenkinsfile&#x27; commits: validating Declarative Pipelines locally</title>
+      <link>https://geetesh-gupta.github.io/plugins-support/blog/validate-jenkinsfile-offline-locally.html</link>
+      <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/validate-jenkinsfile-offline-locally.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why IntelliJ flags valid Jenkinsfiles as Groovy errors, the 3 Declarative Pipeline traps that break CI builds, and how to catch them offline before pushing.</description>
+    </item>
+    <item>
+      <title>Running SQLFluff in IntelliJ and DataGrip without .tmp clutter or broken venvs</title>
+      <link>https://geetesh-gupta.github.io/plugins-support/blog/sqlfluff-intellij-datagrip-zero-temp-files.html</link>
+      <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/sqlfluff-intellij-datagrip-zero-temp-files.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How to pipe SQL buffers directly to SQLFluff over stdin so you stop littering dbt repos with .tmp files, auto-resolve uv/poetry/venv paths, and fix lint errors on save.</description>
+    </item>
+  </channel>
+</rss>
