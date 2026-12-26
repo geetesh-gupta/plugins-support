@@ -77,7 +77,7 @@ Every published plugin covered by this policy is architected around strict minim
 | Marketplace | Execution Environment | Data Storage Location | External Egress to Publisher | Publisher Sub-Processors |
 | --- | --- | --- | :---: | :---: |
 | **JetBrains Marketplace** | Local user workstation (inside JetBrains IDE) | Local filesystem & JetBrains `PasswordSafe` | **None** | None |
-| **Odoo Apps Store** | Customer's own Odoo 18/19 instance | Customer's own PostgreSQL database | **None** | None |
+| **Odoo Apps Store** | Customer's own Odoo 17/18/19 instance | Customer's own PostgreSQL database | **None** | None |
 | **Framer Marketplace** | Local user browser (inside Framer Editor plugin iframe) | Browser `localStorage` (license status cache only; snapshots saved locally to disk) | **None** (optional Pro license key check goes directly to Polar.sh; zero site/CMS content transmitted) | Polar.sh (Merchant of Record, license key validation only) |
 | **Freshworks Marketplace** | Customer's own Freshdesk / Freshservice instance (Platform v3.0 serverless + Crayons UI) | Freshworks built-in $db & customer ticket records | **None** | None |
 | **Apify Store** | Ephemeral Apify Cloud Standby containers & batch runs (caller's Apify account) | Caller's Apify run datasets & optional caller-owned Key-Value Store (`saas-change-radar-mcp` and `tprm-trust-watcher-mcp` only) | **None** | None (Apify Cloud hosts runtime execution and billing natively) |
@@ -101,9 +101,9 @@ Applies to **ConfigShift Pro**, **Commit Guardrails**, **Direnv Vault Pro**, **S
 
 ### 3.2 Odoo Apps Store (Self-Hosted Odoo Modules)
 
-Applies to **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`), **Field-Level Security & Audit Trail Guard** (`gg_field_security_audit`), and **Active Session & Idle Timeout Security Monitor** (`gg_session_security_guard`) for Odoo `18.0` and `19.0`.
+Applies to **RBAC Read-Only MCP Server** (`gg_rbac_mcp_server`), **Field-Level Security & Audit Trail Guard** (`gg_field_security_audit`), and **Active Session & Idle Timeout Security Monitor** (`gg_session_security_guard`) for Odoo `17.0`, `18.0`, and `19.0`.
 
-- **Self-Hosted Customer-Instance Execution:** All three modules execute **exclusively inside your own Odoo 18/19 instance and PostgreSQL database** (including Odoo.sh or self-hosted deployments managed by you).
+- **Self-Hosted Customer-Instance Execution:** All three modules execute **exclusively inside your own Odoo 17/18/19 instance and PostgreSQL database** (including Odoo.sh or self-hosted deployments managed by you).
 - **Zero Egress to Publisher:** None of the modules make outbound network calls to Geetesh Gupta, any hosted backend, or any third-party analytics/telemetry endpoint.
 - **Zero External PyPI Dependencies:** All three modules use only Python standard library code and Odoo core frameworks.
 - **Privacy-Safe Storage & Logging:** Bearer tokens and session identifiers are stored strictly as SHA-256 hashes (raw secrets/cookies are never persisted); IP addresses are masked (IPv4 `/24`, IPv6 `/48`); User-Agent strings are truncated/summarized; and audit logs mask sensitive values before hashing.

@@ -1,16 +1,16 @@
 # RBAC Read-Only MCP Server
 
-![Platform](https://img.shields.io/badge/platform-Odoo%2018.0%20%7C%2019.0-714B67)
-![Pricing](https://img.shields.io/badge/pricing-%2479%20USD-1F6FEB)
+![Platform](https://img.shields.io/badge/platform-Odoo%2017.0%20%7C%2018.0%20%7C%2019.0-714B67)
+![Pricing](https://img.shields.io/badge/pricing-EUR%20149-1F6FEB)
 ![License](https://img.shields.io/badge/license-OPL--1-555555)
 ![Telemetry](https://img.shields.io/badge/telemetry-zero-0E8A16)
 
-Strictly read-only Model Context Protocol (MCP) JSON-RPC 2.0 endpoint (`POST /gg_mcp/v1`) for Odoo 18.0 & 19.0 with per-model RBAC policies, Bearer token hashing, rate limiting, PII masking, and append-only audit logs.
+Strictly read-only Model Context Protocol (MCP) JSON-RPC 2.0 endpoint (`POST /gg_mcp/v1`) for Odoo **17.0, 18.0 & 19.0** with per-model RBAC policies, Bearer token hashing, rate limiting, PII masking, and append-only audit logs.
 
 - **Technical Name:** `gg_rbac_mcp_server`
 - **Publisher:** Geetesh Gupta
-- **Pricing:** $79 USD (`OPL-1`)
-- **Compatibility:** Odoo `18.0` and `19.0`
+- **Pricing:** **EUR 149** (~$160) one-time license per major Odoo version (`OPL-1`)
+- **Compatibility:** Odoo `17.0`, `18.0`, and `19.0` (Community, Enterprise, Odoo.sh)
 - **External PyPI Dependencies:** None (pure Python stdlib + Odoo core)
 
 ## Key Features
@@ -23,10 +23,10 @@ Strictly read-only Model Context Protocol (MCP) JSON-RPC 2.0 endpoint (`POST /gg
 
 ## Setup
 
-1. Extract `gg_rbac_mcp_server` (matching your Odoo `18.0` or `19.0` series) into your Odoo `addons_path`.
+1. Extract `gg_rbac_mcp_server` (matching your Odoo `17.0`, `18.0`, or `19.0` series) into your Odoo `addons_path`.
 2. Restart Odoo, open **Apps -> Update Apps List**, and install **RBAC Read-Only MCP Server**.
 3. As an administrator (`base.group_system`), define allowed models and blocked/masked fields in `gg.mcp.policy` and issue scoped tokens in `gg.mcp.token`.
-4. Point your MCP client at `POST /gg_mcp/v1` using the issued Bearer token.
+4. Point your MCP client (Claude Desktop, Cursor IDE, ChatGPT, or custom agent) at `POST /gg_mcp/v1` using the issued Bearer token.
 
 ## Privacy & Zero Telemetry
 

@@ -41,15 +41,15 @@ All published JetBrains plugins contain **zero telemetry and zero analytics** an
 
 ## Odoo Apps Store
 
-Odoo 18.0 & 19.0 Guide: [docs/odoo/README.md](./docs/odoo/README.md)
+Odoo 17.0, 18.0 & 19.0 Guide: [docs/odoo/README.md](./docs/odoo/README.md)
 
-All Odoo modules are licensed under `OPL-1`, have **zero external PyPI dependencies**, contain **zero telemetry and zero analytics**, and run exclusively inside your own Odoo 18/19 instance and PostgreSQL database with **zero calls to publisher servers**.
+All Odoo modules are licensed under `OPL-1`, have **zero external PyPI dependencies**, contain **zero telemetry and zero analytics**, and run exclusively inside your own Odoo 17/18/19 instance and PostgreSQL database with **zero calls to publisher servers**.
 
 | Module | Compatibility | Pricing | License | Summary | Docs | Changelog |
 | --- | --- | --- | --- | --- | --- | --- |
-| **RBAC Read-Only MCP Server** | Odoo 18.0 / 19.0 | $79 USD | `OPL-1` | Strictly read-only JSON-RPC 2.0 MCP endpoint (`POST /gg_mcp/v1`) with Bearer token hashing, rate limiting, field allowlists, PII masking & append-only audit logs | [Guide](./docs/odoo/rbac-mcp-server/README.md) | [Changelog](./docs/odoo/rbac-mcp-server/CHANGELOG.md) |
-| **Field-Level Security & Audit Trail Guard** | Odoo 18.0 / 19.0 | $59 USD | `OPL-1` | Group-based `HIDDEN` / `READONLY` / `MASKED` / `FULL` field policies, view patching, RPC write guards, hash-chained audit diffs & formula-safe CSV export | [Guide](./docs/odoo/field-security-audit/README.md) | [Changelog](./docs/odoo/field-security-audit/CHANGELOG.md) |
-| **Active Session & Idle Timeout Security Monitor** | Odoo 18.0 / 19.0 | $49 USD | `OPL-1` | Per-group idle/absolute session timeouts, concurrent session caps, privacy-safe hashed session registry, masked IPs & 1-click Force Logout | [Guide](./docs/odoo/session-security-guard/README.md) | [Changelog](./docs/odoo/session-security-guard/CHANGELOG.md) |
+| **RBAC Read-Only MCP Server** | Odoo 17.0 / 18.0 / 19.0 | EUR 149 (~$160) | `OPL-1` | Strictly read-only JSON-RPC 2.0 MCP endpoint (`POST /gg_mcp/v1`) with Bearer token hashing, rate limiting, field allowlists, PII masking & append-only audit logs | [Guide](./docs/odoo/rbac-mcp-server/README.md) | [Changelog](./docs/odoo/rbac-mcp-server/CHANGELOG.md) |
+| **Field-Level Security & Audit Trail Guard** | Odoo 17.0 / 18.0 / 19.0 | EUR 99 (~$108) | `OPL-1` | Group-based `HIDDEN` / `READONLY` / `MASKED` / `FULL` field policies, view patching, RPC write guards, hash-chained audit diffs & formula-safe CSV export | [Guide](./docs/odoo/field-security-audit/README.md) | [Changelog](./docs/odoo/field-security-audit/CHANGELOG.md) |
+| **Active Session & Idle Timeout Security Monitor** | Odoo 17.0 / 18.0 / 19.0 | EUR 79 (~$86) | `OPL-1` | Per-group idle/absolute session timeouts, concurrent session caps, privacy-safe hashed session registry, masked IPs & 1-click Force Logout | [Guide](./docs/odoo/session-security-guard/README.md) | [Changelog](./docs/odoo/session-security-guard/CHANGELOG.md) |
 
 ---
 
