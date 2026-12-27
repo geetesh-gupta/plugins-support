@@ -371,6 +371,7 @@ def main() -> int:
     # sitemap.xml
     static_urls = [
         f"{SITE_BASE}/",
+        f"{SITE_BASE}/mcp.html",
         f"{SITE_BASE}/pricing.html",
         f"{SITE_BASE}/support.html",
         f"{SITE_BASE}/privacy.html",

@@ -7,6 +7,13 @@
     <description>Practical developer guides on local-first IDE plugins, CI/SQL pipelines, and hosted MCP servers.</description>
     <language>en-us</language>
     <item>
+      <title>Wiring LiteLLM + Langfuse v3 on IPv6: 3 ClickHouse, MinIO &amp; OTel traps</title>
+      <link>https://geetesh-gupta.github.io/plugins-support/blog/litellm-langfuse-v3-railway-ipv6-clickhouse-otel.html</link>
+      <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/litellm-langfuse-v3-railway-ipv6-clickhouse-otel.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Three real failure modes when wiring LiteLLM Proxy to Langfuse v3 (ClickHouse, MinIO, Redis, Postgres) over private IPv6 networking, and the exact configs that fix them.</description>
+    </item>
+    <item>
       <title>I audited 30 top dev domains for /llms.txt and security headers: what broke</title>
       <link>https://geetesh-gupta.github.io/plugins-support/blog/audited-30-saas-domains-llms-txt-security-headers.html</link>
       <guid isPermaLink="true">https://geetesh-gupta.github.io/plugins-support/blog/audited-30-saas-domains-llms-txt-security-headers.html</guid>

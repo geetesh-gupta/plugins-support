@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wiring LiteLLM + Langfuse v3 on IPv6: 3 ClickHouse, MinIO &amp; OTel traps — Geetesh Gupta</title>
+  <meta name="description" content="Three real failure modes when wiring LiteLLM Proxy to Langfuse v3 (ClickHouse, MinIO, Redis, Postgres) over private IPv6 networking, and the exact configs that fix them." />
+  <link rel="canonical" href="https://geetesh-gupta.github.io/plugins-support/blog/litellm-langfuse-v3-railway-ipv6-clickhouse-otel.html" />
+  <link rel="alternate" type="application/rss+xml" title="Geetesh Gupta Engineering Blog" href="https://geetesh-gupta.github.io/plugins-support/blog/rss.xml" />
+  <meta property="og:title" content="Wiring LiteLLM + Langfuse v3 on IPv6: 3 ClickHouse, MinIO &amp; OTel traps" />
+  <meta property="og:description" content="Three real failure modes when wiring LiteLLM Proxy to Langfuse v3 (ClickHouse, MinIO, Redis, Postgres) over private IPv6 networking, and the exact configs that fix them." />
+  <meta property="og:url" content="https://geetesh-gupta.github.io/plugins-support/blog/litellm-langfuse-v3-railway-ipv6-clickhouse-otel.html" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Wiring LiteLLM + Langfuse v3 on IPv6: 3 ClickHouse, MinIO & OTel traps", "description": "Three real failure modes when wiring LiteLLM Proxy to Langfuse v3 (ClickHouse, MinIO, Redis, Postgres) over private IPv6 networking, and the exact configs that fix them.", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Geetesh Gupta", "url": "https://github.com/geetesh-gupta"}, "url": "https://geetesh-gupta.github.io/plugins-support/blog/litellm-langfuse-v3-railway-ipv6-clickhouse-otel.html"}</script>
+  <style>
+    :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#4f46e5; --card:#f8fafc; --code-bg:#0f172a; --code-fg:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.7; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 20px; position: sticky; top: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); z-index: 10; }
+    nav { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 700; color: var(--fg); text-decoration: none; font-size: 16px; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .links a:hover, .links a[aria-current="page"] { color: var(--accent); }
+    main { max-width: 780px; margin: 0 auto; padding: 36px 20px 72px; }
+    main.wide { max-width: 960px; }
+    h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.22; letter-spacing: -0.02em; }
+    h2 { font-size: 22px; margin: 34px 0 12px; line-height: 1.3; }
+    h3 { font-size: 18px; margin: 24px 0 8px; }
+    p { color: #1e293b; margin: 0 0 16px; }
+    a { color: var(--accent); }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .badge { display: inline-block; background: #eef2ff; color: var(--accent); padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; margin: 18px 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    p code, li code, td code { background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 5px; }
+    pre code { background: none; color: inherit; padding: 0; }
+    blockquote { margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--card); color: var(--muted); border-radius: 0 8px 8px 0; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #1e293b; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--card); font-weight: 600; }
+    .post-list { display: grid; gap: 16px; margin-top: 24px; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .post-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .post-card h2 a { color: var(--fg); text-decoration: none; }
+    .post-card h2 a:hover { color: var(--accent); }
+    .post-card p { color: var(--muted); margin: 0 0 12px; }
+    .back-link { display: inline-block; margin-bottom: 18px; font-size: 14px; text-decoration: none; font-weight: 500; }
+    footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">Geetesh Gupta — Apps &amp; Plugins</a>
+      <div class="links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html" aria-current="page">Blog</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../support.html">Support</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <a class="back-link" href="./index.html">&larr; All engineering notes</a>
+    <article>
+      <h1>Wiring LiteLLM + Langfuse v3 on IPv6: 3 ClickHouse, MinIO &amp; OTel traps</h1>
+      <div class="meta"><span>2026-12-27</span><span>&middot;</span><span>4 min read</span><span>&middot;</span><span>By Geetesh Gupta</span><span class="badge">#litellm</span> <span class="badge">#langfuse</span> <span class="badge">#llmops</span> <span class="badge">#selfhosted</span></div>
+<p>The first time I stood up LiteLLM Proxy in front of Langfuse v3, every single container reported healthy while zero LLM traces reached the UI.</p>
+<p>ClickHouse refused connections from the worker over private DNS. MinIO rejected event uploads because the bucket did not exist yet and virtual-host routing failed on an internal hostname. And LiteLLM silently shipped noisy middleware spans alongside the actual token-cost traces.</p>
+<p>Langfuse v3 is a much better architecture than v2, because moving analytical traces onto ClickHouse and object storage keeps Postgres fast. The catch is that wiring all eight services (<code>litellm-proxy</code>, <code>langfuse-web</code>, <code>langfuse-worker</code>, <code>postgres-16</code>, <code>clickhouse</code>, <code>minio</code>, <code>redis-7</code>, and an init bootstrapper) introduces three sharp edges on IPv6-first private meshes like Railway.</p>
+<p>Here is the minimal working shape before we walk through each trap:</p>
+<pre><code class="language-text">Client -&gt; litellm-proxy (:4000, public)
+            |-- Redis cache (:6379, private IPv6)
+            |-- PostgreSQL 16 / db=litellm (:5432, private IPv6)
+            &#x27;-- OTel llm_only -&gt; langfuse-web (:3000, private IPv6)
+                                   |-- PostgreSQL 16 / db=langfuse
+                                   |-- MinIO bucket=langfuse-events (:9000)
+                                   &#x27;-- Redis queue -&gt; langfuse-worker (:3030)
+                                                        &#x27;-- ClickHouse (:8123 / :9000)</code></pre>
+<p>Only <code>litellm-proxy</code> and <code>langfuse-web</code> ever need public HTTPS domains. Everything else stays strictly on private networking.</p>
+<h2>Trap 1: Services bind IPv4 only on an IPv6 private mesh</h2>
+<p>On Railway&#x27;s internal network (<code>*.railway.internal</code>), service hostnames resolve over IPv6. Several default container images still bind strictly to <code>0.0.0.0</code> or <code>127.0.0.1</code>, which looks completely fine in local Docker Compose and immediately throws <code>ECONNREFUSED</code> in production.</p>
+<p>Every service in the mesh needs explicit dual-stack binding:</p>
+<ul><li><strong>ClickHouse</strong> drops in <code>/etc/clickhouse-server/config.d/listen.xml</code>:</li></ul>
+<pre><code class="language-xml">&lt;clickhouse&gt;
+    &lt;!-- Dual-stack IPv6 + IPv4 listener for *.railway.internal --&gt;
+    &lt;listen_host&gt;::&lt;/listen_host&gt;
+    &lt;listen_try&gt;1&lt;/listen_try&gt;
+&lt;/clickhouse&gt;</code></pre>
+<ul><li><strong>LiteLLM Proxy</strong> starts with <code>--host :: --port 4000</code>.</li><li><strong>Langfuse Web and Worker</strong> both need <code>HOSTNAME=::</code>.</li><li><strong>MinIO</strong> starts with <code>server /data --address &quot;[::]:9000&quot; --console-address &quot;[::]:9001&quot;</code>.</li><li><strong>Redis 7</strong> starts with <code>redis-server --appendonly yes --requirepass &quot;${REDIS_PASSWORD}&quot; --bind :: 0.0.0.0</code>.</li></ul>
+<p>Skip even one of those flags and the failing hop looks like a firewall issue until you check <code>ss -tulpn</code> inside the container.</p>
+<h2>Trap 2: ClickHouse OOMs, cluster errors, and S3 path-style uploads</h2>
+<p>Stock ClickHouse assumes it owns the entire host VM and happily consumes available RAM until the container is OOM-killed on ingestion spikes. Capping memory and caches up front keeps lean containers predictable:</p>
+<pre><code class="language-xml">&lt;clickhouse&gt;
+    &lt;!-- Lean caps (~1.5 GB server RAM, 256 MB mark cache, 128 MB uncompressed) --&gt;
+    &lt;max_server_memory_usage&gt;1610612736&lt;/max_server_memory_usage&gt;
+    &lt;max_concurrent_queries&gt;32&lt;/max_concurrent_queries&gt;
+    &lt;mark_cache_size&gt;268435456&lt;/mark_cache_size&gt;
+    &lt;uncompressed_cache_size&gt;134217728&lt;/uncompressed_cache_size&gt;
+&lt;/clickhouse&gt;</code></pre>
+<p>Three companion settings prevent the next wave of boot errors:</p>
+<ul><li>Set <code>CLICKHOUSE_CLUSTER_ENABLED=false</code> on both <code>langfuse-web</code> and <code>langfuse-worker</code> so single-node migrations do not look for a ZooKeeper/Keeper cluster.</li><li>Set <code>LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE=true</code> when pointing at MinIO over <code>http://minio.railway.internal:9000</code>. Without path-style URLs, the SDK tries to resolve <code>langfuse-events.minio.railway.internal</code>, which does not exist.</li><li>Pre-create the <code>langfuse-events</code> bucket during startup (a tiny SigV4 bootstrapper handles this idempotently) so the worker never stalls waiting for uploads.</li></ul>
+<p>On the Postgres side, do not share one database between LiteLLM and Langfuse. Provision two isolated databases and non-superuser roles (<code>litellm</code> and <code>langfuse</code>) with <code>REVOKE ALL ON DATABASE ... FROM PUBLIC</code>, so Prisma migrations from one service can never collide with or read tables from the other.</p>
+<h2>Trap 3: LiteLLM OTel v2 span noise flooding ClickHouse</h2>
+<p>By default, routing LiteLLM traces over OpenTelemetry can emit noisy internal proxy spans on top of the actual model completion calls. That inflates ClickHouse disk usage and clutters cost dashboards.</p>
+<p>Pin these three environment variables on <code>litellm-proxy</code> alongside your Langfuse keys:</p>
+<pre><code class="language-env">LITELLM_OTEL_V2=true
+LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only
+LANGFUSE_OTEL_HOST=http://langfuse-web.railway.internal:3000</code></pre>
+<p>Pointing <code>LANGFUSE_OTEL_HOST</code> at the private hostname keeps raw prompts and API traffic off the public internet while cutting internal latency. Setting <code>LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only</code> restricts exported spans to real LLM generations, keeping token-cost dashboards clean and storage bills low.</p>
+<h2>Minimal working env wiring (copy-paste DIY)</h2>
+<p>If you prefer deploying this yourself in Docker Compose or your own Railway project, these are the exact cross-service variables that make Langfuse v3 and LiteLLM talk cleanly:</p>
+<pre><code class="language-env"># On langfuse-web (and mirrored onto langfuse-worker)
+HOSTNAME=::
+DATABASE_URL=postgresql://langfuse:${LANGFUSE_DB_PASSWORD}@postgres-16.railway.internal:5432/langfuse
+CLICKHOUSE_URL=http://clickhouse.railway.internal:8123
+CLICKHOUSE_MIGRATION_URL=clickhouse://clickhouse.railway.internal:9000
+CLICKHOUSE_CLUSTER_ENABLED=false
+REDIS_HOST=redis-7.railway.internal
+REDIS_AUTH=${REDIS_PASSWORD}
+LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT=http://minio.railway.internal:9000
+LANGFUSE_S3_EVENT_UPLOAD_BUCKET=langfuse-events
+LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE=true
+TELEMETRY_ENABLED=false</code></pre>
+<p>One extra hardening note: keep provider keys (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>GEMINI_API_KEY</code>) strictly in environment variables, never hardcoded inside <code>litellm_config.yaml</code>, and rotate the generated <code>LANGFUSE_PUBLIC_KEY</code> and <code>LANGFUSE_SECRET_KEY</code> after creating your first project in the Langfuse UI.</p>
+<h2>Skipping the 8-service glue work</h2>
+<p>If you want all eight services, dual-stack IPv6 bindings, ClickHouse memory caps, isolated Postgres roles, and the MinIO bucket bootstrapper pre-wired in one click, I packaged it as the <a href="https://railway.com/deploy/litellm-ai-gateway-langfuse-v3-observabi" rel="noopener">LiteLLM + Langfuse v3 Railway Template</a>. It is <strong>$0 to deploy</strong> (you only pay Railway&#x27;s standard monthly compute directly, typically US$30 to US$80 depending on traffic). Full disclosure: I am the template author, and Railway pays template creators a small hosting kickback at zero extra cost to you.</p>
+<p>If you run ClickHouse for LLM tracing on lean containers, what <code>max_server_memory_usage</code> cap and event retention TTL have held up best for your workload?</p>
+    </article>
+  </main>
+  <footer>
+    &copy; 2026 Geetesh Gupta &middot; <a href="./rss.xml">RSS Feed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../privacy.html">Privacy policy</a> &middot; <a href="../support.html">Support</a> &middot; <a href="mailto:geeteshgupta98@gmail.com">geeteshgupta98@gmail.com</a>
+  </footer>
+</body>
+</html>
