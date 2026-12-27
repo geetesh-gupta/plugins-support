@@ -173,13 +173,17 @@ jobs:
                           errors.append(f"{rel}: broken heading anchor '{raw_target}' in '{target_file.relative_to(root).as_posix()}'")
 
           # 3. Zero accidental source code / binary / archive guard
-          ALLOWED_EXTS = {".md", ".yml", ".yaml", ".gitignore", ".gitattributes"}
+          ALLOWED_EXTS = {
+              ".md", ".yml", ".yaml", ".html", ".xml", ".txt", ".css", ".svg",
+              ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".gitignore", ".gitattributes",
+          }
           FORBIDDEN_EXTS = {
               ".java", ".kt", ".kts", ".groovy", ".gradle", ".ts", ".tsx", ".js", ".jsx",
-              ".mjs", ".cjs", ".py", ".go", ".rs", ".rb", ".php", ".cs", ".cpp", ".c",
-              ".h", ".jar", ".war", ".zip", ".tgz", ".tar", ".gz", ".whl", ".xml", ".sql",
+              ".mjs", ".cjs", ".go", ".rs", ".rb", ".php", ".cs", ".cpp", ".c",
+              ".h", ".jar", ".war", ".zip", ".tgz", ".tar", ".gz", ".whl", ".sql",
               ".env", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
           }
+          BINARY_MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".mp4", ".webm"}
           all_files = sorted(
               p for p in root.rglob("*")
               if p.is_file() and ".git" not in p.parts
@@ -188,11 +192,11 @@ jobs:
               rel = f.relative_to(root).as_posix()
               name_lower = f.name.lower()
               ext = f.suffix.lower()
-              if name_lower in (".gitignore", ".gitattributes"):
+              if name_lower in (".gitignore", ".gitattributes", ".nojekyll"):
                   continue
-              if ext == ".ps1":
+              if ext in (".ps1", ".py"):
                   if not rel.startswith("scripts/"):
-                      errors.append(f"Disallowed .ps1 outside scripts/: {rel}")
+                      errors.append(f"Disallowed {ext} outside scripts/: {rel}")
                   continue
               if ext in FORBIDDEN_EXTS or ext not in ALLOWED_EXTS:
                   errors.append(f"Disallowed file extension ({ext or '<none>'}): {rel}")
@@ -212,6 +216,8 @@ jobs:
 
           for f in all_files:
               rel = f.relative_to(root).as_posix()
+              if f.suffix.lower() in BINARY_MEDIA_EXTS:
+                  continue
               try:
                   content = f.read_text(encoding="utf-8")
               except UnicodeDecodeError:
@@ -229,3 +235,6 @@ jobs:
 
           print(f"VALIDATION PASSED: {len(yml_files)} YAML, {len(md_files)} Markdown, {len(all_files)} total files checked.")
           PY
+
+      - name: "Run blog anti-slop linter"
+        run: python scripts/lint_blog.py
