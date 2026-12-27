@@ -113,6 +113,6 @@ One extra hardening note: keep provider keys (`OPENAI_API_KEY`, `ANTHROPIC_API_K
 
 ## Skipping the 8-service glue work
 
-If you want all eight services, dual-stack IPv6 bindings, ClickHouse memory caps, isolated Postgres roles, and the MinIO bucket bootstrapper pre-wired in one click, I packaged it as the [LiteLLM + Langfuse v3 Railway Template](https://railway.com/deploy/litellm-ai-gateway-langfuse-v3-observabi). It is **$0 to deploy** (you only pay Railway's standard monthly compute directly, typically US$30 to US$80 depending on traffic). Full disclosure: I am the template author, and Railway pays template creators a small hosting kickback at zero extra cost to you.
+If you want all eight services, dual-stack IPv6 bindings, ClickHouse memory caps, isolated Postgres roles, and the MinIO bucket bootstrapper pre-wired in one click, I packaged it as the [LiteLLM + Langfuse v3 Railway Template](https://railway.com/deploy/litellm-ai-gateway-langfuse-v3-observabi?referralCode=zM2ChA&utm_source=blog&utm_medium=referral&utm_campaign=litellm-langfuse). It is **$0 to deploy** (you only pay Railway's standard monthly compute directly, typically US$30 to US$80 depending on traffic). Full disclosure: I am the template author, and Railway pays template creators a small hosting kickback at zero extra cost to you.
 
 If you run ClickHouse for LLM tracing on lean containers, what `max_server_memory_usage` cap and event retention TTL have held up best for your workload?
